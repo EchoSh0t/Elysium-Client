@@ -41,4 +41,4 @@ sha256sum build/win-x86/"$name".exe
 dumpbin //HEADERS build/win-x86/"$name".exe
 
 # We use the filtered iss file
-iscc build/filtered-resources/runelite32.iss
+iscc build/filtered-resources/elysium32.iss

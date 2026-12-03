@@ -41,4 +41,4 @@ sha256sum build/win-aarch64/"$name".exe
 dumpbin //HEADERS build/win-aarch64/"$name".exe
 
 # We use the filtered iss file
-iscc build/filtered-resources/runeliteaarch64.iss
+iscc build/filtered-resources/elysiumaarch64.iss

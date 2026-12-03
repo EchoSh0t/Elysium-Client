@@ -11,8 +11,8 @@ ExtraDiskSpaceRequired=30000000
 ArchitecturesAllowed=arm64
 PrivilegesRequired=lowest
 
-WizardSmallImageFile=${project.projectDir}/innosetup/runelite_small.bmp
-SetupIconFile=${project.projectDir}/innosetup/runelite.ico
+WizardSmallImageFile=${project.projectDir}/innosetup/elysium_small.bmp
+SetupIconFile=${project.projectDir}/innosetup/elysium.ico
 WizardImageFile=${project.projectDir}/innosetup/left.bmp
 UninstallDisplayIcon={app}\${project.finalName}.exe
 
@@ -55,11 +55,11 @@ Type: filesandordirs; Name: "{%USERPROFILE}\.${project.lowerName}\repository2"
 Type: filesandordirs; Name: "{app}"
 
 [Registry]
-Root: HKCU; Subkey: "Software\Classes\runelite-jav"; ValueType: string; ValueName: ""; ValueData: "URL:runelite-jav Protocol"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\runelite-jav"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\runelite-jav\shell"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\runelite-jav\shell\open"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\runelite-jav\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\${project.finalName}.exe"" ""%1"""; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\elysium-jav"; ValueType: string; ValueName: ""; ValueData: "URL:elysium-jav Protocol"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\elysium-jav"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\elysium-jav\shell"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\elysium-jav\shell\open"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\elysium-jav\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\${project.finalName}.exe"" ""%1"""; Flags: uninsdeletekey
 
 [Code]
 #include "upgrade.pas"

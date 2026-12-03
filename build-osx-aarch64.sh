@@ -33,7 +33,7 @@ build() {
     cp build/libs/"$name".jar $APPBASE/Contents/Resources/
     cp build/packr/macos-aarch64-config.json $APPBASE/Contents/Resources/config.json
     cp build/filtered-resources/Info.plist $APPBASE/Contents/
-    cp osx/runelite.icns $APPBASE/Contents/Resources/icons.icns
+    cp osx/elysium.icns $APPBASE/Contents/Resources/icons.icns
 
     tar zxf mac_aarch64_jre.tar.gz
     mkdir $APPBASE/Contents/Resources/jre

@@ -1,4 +1,12 @@
 .gradle
 build
 .idea
-RuneLiteSetup*.exe
+ElysiumSetup*.exe
+
+# Packaging leftovers
+*.tar.gz
+jdk-*-jre/
+native/build-*/
+appimagetool-*.AppImage
+runtime-x86_64
+runtime-aarch64

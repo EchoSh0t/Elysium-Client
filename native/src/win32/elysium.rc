@@ -1,6 +1,6 @@
 #include "winres.h"
 
-RUNELITE_ICON ICON runelite.ico
+ELYSIUM_ICON ICON elysium.ico
 
 1 VERSIONINFO
 FILEFLAGS       0
@@ -11,9 +11,9 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "FileDescription",  "RuneLite"
-            VALUE "OriginalFilename", "RuneLite.exe"
-            VALUE "ProductName",      "RuneLite Launcher"
+            VALUE "FileDescription",  "Elysium"
+            VALUE "OriginalFilename", "Elysium.exe"
+            VALUE "ProductName",      "Elysium Launcher"
         END
     END
 

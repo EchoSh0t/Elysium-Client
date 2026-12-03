@@ -38,7 +38,7 @@ repositories {
 
 group = "net.runelite"
 version = "2.7.6-SNAPSHOT"
-description = "RuneLite Launcher"
+description = "Elysium Launcher"
 
 dependencies {
     implementation(libs.org.slf4j.slf4j.api)
@@ -105,7 +105,7 @@ tasks.register("exportAppName") {
 }
 
 tasks.register<Copy>("filterAppimage") {
-    from("appimage/runelite.desktop")
+    from("appimage/elysium.desktop")
     into("build/filtered-resources")
     expand("project" to project)
 }

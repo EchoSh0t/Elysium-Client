@@ -5,7 +5,7 @@
   <key>CFBundleExecutable</key>
   <string>${project.finalName}</string>
   <key>CFBundleIdentifier</key>
-  <string>${project.group}.${project.name}</string>
+  <string>${project.appId}</string>
   <key>CFBundleName</key>
   <string>${project.finalName}</string>
   <key>CFBundleIconFile</key>

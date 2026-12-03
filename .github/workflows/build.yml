@@ -1,0 +1,183 @@
+name: Build
+
+on:
+  push:
+    branches: [main, elysium]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+env:
+  GRADLE_APP_NAME: Elysium
+  GRADLE_APP_NAME_LOWER: elysium
+
+jobs:
+  macos:
+    name: macOS
+    runs-on: macos-15-intel
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: 'true'
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Set up JDK 21
+      uses: actions/setup-java@v4
+      with:
+        java-version: 21
+        distribution: temurin
+        cache: gradle
+    - name: Make gradlew executable
+      run: chmod +x ./gradlew
+    - name: Build
+      run: ./gradlew build --no-daemon
+    - name: clone create-dmg
+      run: git clone https://github.com/runelite/create-dmg -b runelite-1.0
+    - name: build create-dmg
+      run: |
+        set -e
+        cd create-dmg
+        npm install
+        ln -s cli.js create-dmg
+        chmod +x create-dmg
+    - run: echo create-dmg >> $GITHUB_PATH
+    - name: macos-x64
+      run: |
+        chmod +x ./build-osx-x64.sh
+        ./build-osx-x64.sh "$GRADLE_APP_NAME" "$GRADLE_APP_NAME_LOWER" --build --dmg
+    - name: macos-aarch64
+      run: |
+        chmod +x ./build-osx-aarch64.sh
+        ./build-osx-aarch64.sh "$GRADLE_APP_NAME" "$GRADLE_APP_NAME_LOWER" --build --dmg
+    # tar the apps so the executable bits survive the artifact upload
+    - name: tar apps
+      run: tar -cf app.tar build/macos-x64/$GRADLE_APP_NAME.app build/macos-aarch64/$GRADLE_APP_NAME.app
+    - uses: actions/upload-artifact@v4
+      with:
+        name: macos
+        path: |
+          $GRADLE_APP_NAME-x64.dmg
+          $GRADLE_APP_NAME-aarch64.dmg
+          app.tar
+        if-no-files-found: error
+
+  windows:
+    name: Windows
+    runs-on: windows-2022
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: 'true'
+    - run: choco install innosetup --version 6.6.1 --allow-downgrade
+    - name: Set up JDK 21
+      uses: actions/setup-java@v4
+      with:
+        java-version: 21
+        distribution: temurin
+        cache: gradle
+    - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # for nmake
+      with:
+        arch: x64
+    - name: build detours x64
+      shell: cmd
+      run: |
+        cd detours/src
+        nmake
+    - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # for nmake
+      with:
+        arch: x86
+    - name: build detours x86
+      shell: cmd
+      run: |
+        cd detours/src
+        nmake
+    - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # for nmake
+      with:
+        arch: amd64_arm64
+    - name: build detours aarch64
+      shell: cmd
+      run: |
+        cd detours/src
+        nmake
+    - name: Make gradlew executable
+      run: chmod +x ./gradlew
+    - name: Build
+      run: ./gradlew build --no-daemon
+    - name: x64 installer
+      shell: bash
+      run: ./build-win64.sh "$GRADLE_APP_NAME" "$GRADLE_APP_NAME_LOWER"
+    - name: x86 installer
+      shell: bash
+      run: ./build-win32.sh "$GRADLE_APP_NAME" "$GRADLE_APP_NAME_LOWER"
+    - name: AArch64 installer
+      shell: bash
+      run: ./build-win-aarch64.sh "$GRADLE_APP_NAME" "$GRADLE_APP_NAME_LOWER"
+    - uses: actions/upload-artifact@v4
+      with:
+        name: windows
+        path: |
+          ${{ env.GRADLE_APP_NAME }}Setup.exe
+          ${{ env.GRADLE_APP_NAME }}Setup32.exe
+          ${{ env.GRADLE_APP_NAME }}SetupAArch64.exe
+        if-no-files-found: error
+
+  linux:
+    name: Linux
+    runs-on: ubuntu-24.04
+    container:
+      image: amd64/ubuntu:20.04
+      options: --privileged
+    steps:
+    - run: apt update
+    - run: DEBIAN_FRONTEND=noninteractive apt install -y gcc-9-aarch64-linux-gnu g++-9-aarch64-linux-gnu g++ cmake git curl fuse file
+    - uses: actions/checkout@v4
+      with:
+        submodules: 'true'
+    - name: Set up JDK 21
+      uses: actions/setup-java@v4
+      with:
+        java-version: 21
+        distribution: temurin
+        cache: gradle
+    - name: Make gradlew executable
+      run: chmod +x ./gradlew
+    - name: Build
+      run: ./gradlew build --no-daemon
+    - name: linux-x86_64
+      run: |
+        chmod +x ./build-linux-x86_64.sh
+        ./build-linux-x86_64.sh "$GRADLE_APP_NAME" "$GRADLE_APP_NAME_LOWER"
+    - name: linux-aarch64
+      run: |
+        chmod +x ./build-linux-aarch64.sh
+        ./build-linux-aarch64.sh "$GRADLE_APP_NAME" "$GRADLE_APP_NAME_LOWER"
+    - uses: actions/upload-artifact@v4
+      with:
+        name: linux
+        path: |
+          $GRADLE_APP_NAME.AppImage
+          $GRADLE_APP_NAME-aarch64.AppImage
+        if-no-files-found: error
+
+  release:
+    name: Release
+    needs: [macos, windows, linux]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/download-artifact@v4
+      with:
+        path: artifacts
+    - name: Publish the release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -e
+        mkdir release
+        find artifacts -type f \( -name '*.dmg' -o -name '*.exe' -o -name '*.AppImage' \) -exec cp {} release/ \;
+        cd release
+        ls -la
+        gh release create "${GITHUB_REF_NAME}" --generate-notes ./*
