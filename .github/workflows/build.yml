@@ -34,12 +34,12 @@ jobs:
       shell: bash
       run: |
         set -e
-        for attempt in 1 2 3; do
+        for attempt in 1 2 3 4; do
           if ./gradlew build --no-daemon; then
             exit 0
           fi
           echo "::warning::gradle build attempt $attempt failed"
-          sleep $((attempt * 30))
+          sleep $((attempt * 60))
         done
         exit 1
     - name: clone create-dmg
@@ -116,12 +116,12 @@ jobs:
       shell: bash
       run: |
         set -e
-        for attempt in 1 2 3; do
+        for attempt in 1 2 3 4; do
           if ./gradlew build --no-daemon; then
             exit 0
           fi
           echo "::warning::gradle build attempt $attempt failed"
-          sleep $((attempt * 30))
+          sleep $((attempt * 60))
         done
         exit 1
     - name: x64 installer
@@ -165,12 +165,12 @@ jobs:
     - name: Build
       run: |
         set -e
-        for attempt in 1 2 3; do
+        for attempt in 1 2 3 4; do
           if ./gradlew build --no-daemon; then
             exit 0
           fi
           echo "::warning::gradle build attempt $attempt failed"
-          sleep $((attempt * 30))
+          sleep $((attempt * 60))
         done
         exit 1
     - name: linux-x86_64
