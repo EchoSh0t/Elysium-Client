@@ -76,6 +76,12 @@ jobs:
           ${{ env.GRADLE_APP_NAME }}-aarch64.dmg
           app.tar
         if-no-files-found: error
+    # the platform-neutral fallback: one jar, no installer, needs a JDK 21 on the player's machine
+    - uses: actions/upload-artifact@v4
+      with:
+        name: jar
+        path: build/libs/${{ env.GRADLE_APP_NAME }}.jar
+        if-no-files-found: error
 
   windows:
     name: Windows
@@ -209,13 +215,13 @@ jobs:
       run: |
         set -e
         mkdir release
-        find artifacts -type f \( -name '*.dmg' -o -name '*.exe' -o -name '*.AppImage' \) -exec cp {} release/ \;
+        find artifacts -type f \( -name '*.dmg' -o -name '*.exe' -o -name '*.AppImage' -o -name '*.jar' \) -exec cp {} release/ \;
         ls -la release
     - name: Verify the installers
       run: |
         set -e
         cd release
-        for ext in dmg exe AppImage; do
+        for ext in dmg exe AppImage jar; do
           count=$(find . -maxdepth 1 -type f -name "*.${ext}" | wc -l | tr -d ' ')
           echo "${ext}: ${count}"
           if [ "${count}" -eq 0 ]; then

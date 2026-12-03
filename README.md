@@ -60,6 +60,14 @@ The macOS and Linux scripts also produce a `.dmg` and an `.AppImage`; the
 Windows ones produce an InnoSetup installer. GitHub Actions builds all of them
 on every push, and tags a release publish the installers.
 
+Every release also carries `Elysium.jar`: the launcher on its own, with no
+installer and no bundled JRE. It runs anywhere a JDK 21 or newer is installed,
+which is the fallback when an installer will not run on a machine.
+
+```bash
+java -jar Elysium.jar
+```
+
 ## How it works
 
 The launcher never ships the game. It downloads it, so the client a player runs
