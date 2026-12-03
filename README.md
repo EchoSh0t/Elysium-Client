@@ -10,7 +10,9 @@ runs it.
 
 ## Using it
 
-1. Download the build for your platform and unpack it.
+1. Download the build for your platform from the
+   [releases](https://github.com/EchoSh0t/Elysium-Client/releases) page and
+   unpack it.
 2. Start **Elysium**.
 3. Put the server address in the **Server** field, for example
    `http://elysium.rs:8080`.
