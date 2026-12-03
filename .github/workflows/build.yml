@@ -6,6 +6,11 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      rehearse_release:
+        description: 'Run the release job as a rehearsal: collect and verify the installers, publish nothing.'
+        type: boolean
+        default: false
 
 env:
   GRADLE_APP_NAME: Elysium
@@ -192,7 +197,7 @@ jobs:
   release:
     name: Release
     needs: [macos, windows, linux]
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.rehearse_release)
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -200,13 +205,33 @@ jobs:
     - uses: actions/download-artifact@v4
       with:
         path: artifacts
-    - name: Publish the release
-      env:
-        GH_TOKEN: ${{ github.token }}
+    - name: Collect the installers
       run: |
         set -e
         mkdir release
         find artifacts -type f \( -name '*.dmg' -o -name '*.exe' -o -name '*.AppImage' \) -exec cp {} release/ \;
+        ls -la release
+    - name: Verify the installers
+      run: |
+        set -e
         cd release
-        ls -la
-        gh release create "${GITHUB_REF_NAME}" --generate-notes ./*
+        for ext in dmg exe AppImage; do
+          count=$(find . -maxdepth 1 -type f -name "*.${ext}" | wc -l | tr -d ' ')
+          echo "${ext}: ${count}"
+          if [ "${count}" -eq 0 ]; then
+            echo "::error::no .${ext} installer was collected"
+            exit 1
+          fi
+        done
+        if find . -maxdepth 1 -type f -empty | grep -q .; then
+          echo "::error::collected an empty installer"
+          find . -maxdepth 1 -type f -empty
+          exit 1
+        fi
+        echo "Collected $(find . -maxdepth 1 -type f | wc -l | tr -d ' ') installers, ready to publish."
+    - name: Publish the release
+      if: startsWith(github.ref, 'refs/tags/v')
+      working-directory: release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh release create "${GITHUB_REF_NAME}" --generate-notes ./*
