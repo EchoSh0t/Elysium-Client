@@ -54,6 +54,8 @@ dependencies {
         exclude(group = "org.codehaus.mojo", module = "animal-sniffer-annotations")
     }
     implementation(libs.net.runelite.archive.patcher.archive.patcher.applier)
+    implementation( libs.ow2.asm)
+    implementation( libs.ow2.asm.tree)
     compileOnly(libs.com.google.code.findbugs.jsr305)
     compileOnly(libs.org.projectlombok.lombok)
     annotationProcessor(libs.org.projectlombok.lombok)
@@ -170,10 +172,11 @@ tasks.shadowJar {
     from(sourceSets.main.get().output)
     minimize {
         exclude(dependency("ch.qos.logback:.*:.*"))
+        exclude(dependency("org.ow2.asm:.*:.*"))
     }
     archiveFileName.set(project.findProperty("finalName") as String + ".jar")
     manifest {
-        attributes("Main-Class" to "net.runelite.launcher.Launcher")
+        attributes("Main-Class" to "net.runelite.launcher.elysium.ElysiumHub")
     }
 }
 

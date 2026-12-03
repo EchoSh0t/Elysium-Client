@@ -1,0 +1,545 @@
+{
+  "clientVersion": "1.13.6",
+  "artifacts": [
+    {
+      "name": "aopalliance-1.0.jar",
+      "url": "https://repo1.maven.org/maven2/aopalliance/aopalliance/1.0/aopalliance-1.0.jar",
+      "sha256": "0addec670fedcd3f113c5c8091d783280d23f75e3acb841b61a9cdb079376a08",
+      "size": 4467,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "client-1.13.6.jar",
+      "url": "https://repo.runelite.net/net/runelite/client/1.13.6/client-1.13.6.jar",
+      "sha256": "a1384091c034f14b74a1ac7a22261b03ae9915f95b75f21071236f27c55fb3fe",
+      "size": 5336403,
+      "role": "client",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "commons-lang3-3.7.jar",
+      "url": "https://repo1.maven.org/maven2/org/apache/commons/commons-lang3/3.7/commons-lang3-3.7.jar",
+      "sha256": "6e8dc31e046508d9953c96534edf0c2e0bfe6f468966b5b842b3f87e43b6a847",
+      "size": 499634,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "commons-text-1.2.jar",
+      "url": "https://repo1.maven.org/maven2/org/apache/commons/commons-text/1.2/commons-text-1.2.jar",
+      "sha256": "d4a57bbc1627da7c391308fd0fe910b83170fb66afd117236a5b111d2db1590b",
+      "size": 136544,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "discord-1.4.jar",
+      "url": "https://repo.runelite.net/net/runelite/discord/1.4/discord-1.4.jar",
+      "sha256": "6409723fd13496386dfb1335a9794dc0919db6132522f2b7486d6734fc5df6e5",
+      "size": 681590,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "flatlaf-3.2.5-rl4.jar",
+      "url": "https://repo.runelite.net/net/runelite/flatlaf/3.2.5-rl4/flatlaf-3.2.5-rl4.jar",
+      "sha256": "c518fa0427c7f6029b115541c0dbcf633fc89a65467f8472c52bb71fe18b559c",
+      "size": 792432,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "gson-2.8.5.jar",
+      "url": "https://repo1.maven.org/maven2/com/google/code/gson/gson/2.8.5/gson-2.8.5.jar",
+      "sha256": "233a0149fc365c9f6edbd683cfe266b19bdc773be98eabdaf6b3c924b48e7d81",
+      "size": 241622,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "guava-23.2-jre.jar",
+      "url": "https://repo1.maven.org/maven2/com/google/guava/guava/23.2-jre/guava-23.2-jre.jar",
+      "sha256": "5be9a7d05ba0ccd74708bc8018ae412255f85843c0b92302e9b9befa6ed52564",
+      "size": 2649860,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "guice-4.1.0-no_aop.jar",
+      "url": "https://repo1.maven.org/maven2/com/google/inject/guice/4.1.0/guice-4.1.0-no_aop.jar",
+      "sha256": "9264c6931c431e928dc64adc842584d5f57d17b2f3aff29221f2b3fdea673dad",
+      "size": 428603,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "http-api-1.2.26.jar",
+      "url": "https://repo.runelite.net/net/runelite/arn/http-api/1.2.26/http-api-1.2.26.jar",
+      "sha256": "a8ad877104af13cc27857e6ca1db63c34ce742a81513aeeae21bcd97ffe5721b",
+      "size": 39142,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "injected-client-1.13.6.jar",
+      "url": "https://repo.runelite.net/net/runelite/injected-client/1.13.6/injected-client-1.13.6.jar",
+      "sha256": "6a9dc96d6b0870f1cc95b47f18be554685245d4606347925cb47d900e49c6255",
+      "size": 4346521,
+      "role": "injected",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "javax.inject-1.jar",
+      "url": "https://repo1.maven.org/maven2/javax/inject/javax.inject/1/javax.inject-1.jar",
+      "sha256": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff",
+      "size": 2497,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "jna-5.9.0.jar",
+      "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.9.0/jna-5.9.0.jar",
+      "sha256": "eafcc780b445434d3c5ae7fa2fb6665de1a7560d537d2c408a8e80cd14d27161",
+      "size": 1729586,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "jna-platform-5.9.0.jar",
+      "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna-platform/5.9.0/jna-platform-5.9.0.jar",
+      "sha256": "1903bc6d87f3ab92023957b91f45a9c8eb3515bad030356ce977201e5141b724",
+      "size": 1343236,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "jopt-simple-5.0.1.jar",
+      "url": "https://repo1.maven.org/maven2/net/sf/jopt-simple/jopt-simple/5.0.1/jopt-simple-5.0.1.jar",
+      "sha256": "9f0c8d50fa4b79b6ff1502dbec8502179d6b9497cacbe17a13074001aed537ec",
+      "size": 78826,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "json-20090211.jar",
+      "url": "https://repo1.maven.org/maven2/org/json/json/20090211/json-20090211.jar",
+      "sha256": "055be110a570f9cda3eba8d70a006ff46c77a048bc67868524879211c48b330a",
+      "size": 45944,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "jsr305-3.0.2.jar",
+      "url": "https://repo1.maven.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+      "size": 19936,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "logback-classic-1.2.9.jar",
+      "url": "https://repo1.maven.org/maven2/ch/qos/logback/logback-classic/1.2.9/logback-classic-1.2.9.jar",
+      "sha256": "ad745cc243805800d1ebbf5b7deba03b37c95885e6bce71335a73f7d6d0f14ee",
+      "size": 233855,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "logback-core-1.2.9.jar",
+      "url": "https://repo1.maven.org/maven2/ch/qos/logback/logback-core/1.2.9/logback-core-1.2.9.jar",
+      "sha256": "4a9ef7ed809b1fbc6992bf87d404087c247e7a9766e25bb84377b58ed5c9eb58",
+      "size": 454201,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "lwjgl-3.3.2-natives-linux-arm64.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl/3.3.2/lwjgl-3.3.2-natives-linux-arm64.jar",
+      "sha256": "f4f4c13cd70224ec443753837f6652ec7ed11c5857ffc3e7d03e216aef6e663b",
+      "size": 90795,
+      "role": "dependency",
+      "platforms": [
+        "linux-arm64"
+      ]
+    },
+    {
+      "name": "lwjgl-3.3.2-natives-linux.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl/3.3.2/lwjgl-3.3.2-natives-linux.jar",
+      "sha256": "89f53089a5f8a983db25140a1c94c72fe2a8f56feb6ddb597f55b8329ce5b400",
+      "size": 114144,
+      "role": "dependency",
+      "platforms": [
+        "linux-x64"
+      ]
+    },
+    {
+      "name": "lwjgl-3.3.2-natives-macos-arm64.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl/3.3.2/lwjgl-3.3.2-natives-macos-arm64.jar",
+      "sha256": "ebb8474ad3c19b906649ac41cef62314fd9b355cea5509d9be0c8728db7a6c38",
+      "size": 48270,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64"
+      ]
+    },
+    {
+      "name": "lwjgl-3.3.2-natives-macos.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl/3.3.2/lwjgl-3.3.2-natives-macos.jar",
+      "sha256": "62603b9a92c789f0beb8ec25052f278d6f9ce02c6687c8f1afbc7483da54131a",
+      "size": 60240,
+      "role": "dependency",
+      "platforms": [
+        "macos-x64"
+      ]
+    },
+    {
+      "name": "lwjgl-3.3.2-natives-windows-arm64.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl/3.3.2/lwjgl-3.3.2-natives-windows-arm64.jar",
+      "sha256": "1575d4e2e789b411b3a193ac04a2c2d53dbc504de80a560578191c1c7d79e5ee",
+      "size": 133200,
+      "role": "dependency",
+      "platforms": [
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "lwjgl-3.3.2-natives-windows.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl/3.3.2/lwjgl-3.3.2-natives-windows.jar",
+      "sha256": "ebc65354b64a33659cc642446dc15c6d62a4bd0ae15c9a6a4a3adbcd71f1f690",
+      "size": 164993,
+      "role": "dependency",
+      "platforms": [
+        "windows-x64"
+      ]
+    },
+    {
+      "name": "lwjgl-3.3.2.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl/3.3.2/lwjgl-3.3.2.jar",
+      "sha256": "f8016606e74f3cafd63eae07b1331f903f999c9f40726c838399a144c3809217",
+      "size": 786196,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "lwjgl-opencl-3.3.2.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-opencl/3.3.2/lwjgl-opencl-3.3.2.jar",
+      "sha256": "da0392abcea5121f5edd9042012600584ac628f4a18fcf5c1bce60f3f9f6a33a",
+      "size": 238152,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "lwjgl-opengl-3.3.2-natives-linux-arm64.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-opengl/3.3.2/lwjgl-opengl-3.3.2-natives-linux-arm64.jar",
+      "sha256": "836e5641627f7bf3c966c93946f400cb77cdf65b8a347763e55e069d313e6def",
+      "size": 58627,
+      "role": "dependency",
+      "platforms": [
+        "linux-arm64"
+      ]
+    },
+    {
+      "name": "lwjgl-opengl-3.3.2-natives-linux.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-opengl/3.3.2/lwjgl-opengl-3.3.2-natives-linux.jar",
+      "sha256": "8956bca64d2851dc14ec6bfbfc55ce35fdff89270b5f2a3c9f70aea77f6d1e17",
+      "size": 80464,
+      "role": "dependency",
+      "platforms": [
+        "linux-x64"
+      ]
+    },
+    {
+      "name": "lwjgl-opengl-3.3.2-natives-macos-arm64.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-opengl/3.3.2/lwjgl-opengl-3.3.2-natives-macos-arm64.jar",
+      "sha256": "3120ecbcccf31f36064f260fa0127b4a359097a294ac5b3e7675d1867168f2e6",
+      "size": 42490,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64"
+      ]
+    },
+    {
+      "name": "lwjgl-opengl-3.3.2-natives-macos.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-opengl/3.3.2/lwjgl-opengl-3.3.2-natives-macos.jar",
+      "sha256": "0c6a78c4e696deaddefd8346b4c13883704b36a890003075a33ccba2d1a13c2d",
+      "size": 41485,
+      "role": "dependency",
+      "platforms": [
+        "macos-x64"
+      ]
+    },
+    {
+      "name": "lwjgl-opengl-3.3.2-natives-windows-arm64.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-opengl/3.3.2/lwjgl-opengl-3.3.2-natives-windows-arm64.jar",
+      "sha256": "f8ab8ceac5a5b3e53f59ef4c717c3d4434cb7fa33969f240489d539f572c33b0",
+      "size": 83132,
+      "role": "dependency",
+      "platforms": [
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "lwjgl-opengl-3.3.2-natives-windows.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-opengl/3.3.2/lwjgl-opengl-3.3.2-natives-windows.jar",
+      "sha256": "0275a42f91c6bc5f08bdc1f7c7e263058cc99dbed7c710a025e4ad175e9a0edd",
+      "size": 101530,
+      "role": "dependency",
+      "platforms": [
+        "windows-x64"
+      ]
+    },
+    {
+      "name": "lwjgl-opengl-3.3.2.jar",
+      "url": "https://repo1.maven.org/maven2/org/lwjgl/lwjgl-opengl/3.3.2/lwjgl-opengl-3.3.2.jar",
+      "sha256": "0ebaaf92d306c946ce9d3db25496b9068b7aab782b15966be2544b6a24838038",
+      "size": 928871,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "okhttp-3.14.9.jar",
+      "url": "https://repo1.maven.org/maven2/com/squareup/okhttp3/okhttp/3.14.9/okhttp-3.14.9.jar",
+      "sha256": "2570fab55515cbf881d7a4ceef49fc515490bc027057e666776a2832465aeca0",
+      "size": 430488,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "okio-1.17.2.jar",
+      "url": "https://repo1.maven.org/maven2/com/squareup/okio/okio/1.17.2/okio-1.17.2.jar",
+      "sha256": "f80ce42d2ffac47ad4c47e1d6f980d604d247ceb1a886705cf4581ab0c9fe2b8",
+      "size": 91980,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "protobuf-javalite-3.21.12.jar",
+      "url": "https://repo1.maven.org/maven2/com/google/protobuf/protobuf-javalite/3.21.12/protobuf-javalite-3.21.12.jar",
+      "sha256": "cf678ab3fbc992f4b4654a86c03557c21904d635202b67688fcb2eca442c2d40",
+      "size": 703181,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "rlawt-1.8.jar",
+      "url": "https://repo.runelite.net/net/runelite/rlawt/1.8/rlawt-1.8.jar",
+      "sha256": "24f9b6d77d8de814a8dacddf9c4e2227da70459375ca72cc961ae81d33eff75a",
+      "size": 237113,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "runelite-api-1.13.6.jar",
+      "url": "https://repo.runelite.net/net/runelite/runelite-api/1.13.6/runelite-api-1.13.6.jar",
+      "sha256": "2c3899c109fe3ceea33baa96f277914ef869e387981a9c2d49c46cc78bea8be4",
+      "size": 5457697,
+      "role": "api",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    },
+    {
+      "name": "slf4j-api-1.7.25.jar",
+      "url": "https://repo1.maven.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar",
+      "sha256": "18c4a0095d5c1da6b817592e767bb23d29dd2f560ad74df75ff3961dbde25b79",
+      "size": 41203,
+      "role": "dependency",
+      "platforms": [
+        "macos-arm64",
+        "macos-x64",
+        "linux-x64",
+        "linux-arm64",
+        "windows-x64",
+        "windows-arm64"
+      ]
+    }
+  ]
+}

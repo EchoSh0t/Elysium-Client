@@ -29,7 +29,8 @@ com-google-guava-guava = "23.2-jre"
 junit-junit = "4.12"
 net-runelite-archive-patcher-archive-patcher-applier = "1.2"
 net-sf-jopt-simple-jopt-simple = "5.0.1"
-org-projectlombok-lombok = "1.18.20"
+ow2-asm = "9.7"
+org-projectlombok-lombok = "1.18.32"
 org-slf4j-slf4j-api = "1.7.25"
 
 [libraries]
@@ -40,5 +41,7 @@ com-google-guava-guava = { module = "com.google.guava:guava", version.ref = "com
 junit-junit = { module = "junit:junit", version.ref = "junit-junit" }
 net-runelite-archive-patcher-archive-patcher-applier = { module = "net.runelite.archive-patcher:archive-patcher-applier", version.ref = "net-runelite-archive-patcher-archive-patcher-applier" }
 net-sf-jopt-simple-jopt-simple = { module = "net.sf.jopt-simple:jopt-simple", version.ref = "net-sf-jopt-simple-jopt-simple" }
+ow2-asm = { module = "org.ow2.asm:asm", version.ref = "ow2-asm" }
+ow2-asm-tree = { module = "org.ow2.asm:asm-tree", version.ref = "ow2-asm" }
 org-projectlombok-lombok = { module = "org.projectlombok:lombok", version.ref = "org-projectlombok-lombok" }
 org-slf4j-slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "org-slf4j-slf4j-api" }

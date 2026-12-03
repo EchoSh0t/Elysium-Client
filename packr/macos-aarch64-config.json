@@ -2,7 +2,7 @@
   "classPath": [
     "RuneLite.jar"
   ],
-  "mainClass": "net.runelite.launcher.Launcher",
+  "mainClass": "net.runelite.launcher.elysium.ElysiumHub",
   "vmArgs": [
     "-Xmx768m",
     "-Xss2m",
