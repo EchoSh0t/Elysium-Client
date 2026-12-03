@@ -10,3 +10,4 @@ native/build-*/
 appimagetool-*.AppImage
 runtime-x86_64
 runtime-aarch64
+Elysium-*.dmg
