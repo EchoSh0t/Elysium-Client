@@ -8,6 +8,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
@@ -75,7 +77,7 @@ public final class ElysiumServer
 	 */
 	public static ElysiumServer discover(String baseUrl) throws IOException
 	{
-		String root = baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
+		String root = normalise(baseUrl);
 		String javConfigUrl = root + "/jav_config.ws";
 
 		Map<String, String> config = fetch(javConfigUrl);
@@ -110,9 +112,33 @@ public final class ElysiumServer
 			config.getOrDefault("codebase", root));
 	}
 
+	/**
+	 * Turns what a player typed into a server root.
+	 *
+	 * <p>A bare host is assumed to be plain http, which is what an Elysium server
+	 * usually serves.
+	 */
+	static String normalise(String baseUrl) throws IOException
+	{
+		String root = baseUrl == null ? "" : baseUrl.trim();
+		if (root.isEmpty())
+		{
+			throw new IOException("No server address was given");
+		}
+		if (!root.startsWith("http://") && !root.startsWith("https://"))
+		{
+			root = "http://" + root;
+		}
+		while (root.endsWith("/"))
+		{
+			root = root.substring(0, root.length() - 1);
+		}
+		return root;
+	}
+
 	static Map<String, String> fetch(String url) throws IOException
 	{
-		HttpURLConnection con = (HttpURLConnection) new URL(url).openConnection();
+		HttpURLConnection con = (HttpURLConnection) toUrl(url).openConnection();
 		con.setRequestMethod("GET");
 		con.setConnectTimeout(HTTP_TIMEOUT_MS);
 		con.setReadTimeout(HTTP_TIMEOUT_MS);
@@ -138,5 +164,20 @@ public final class ElysiumServer
 			con.disconnect();
 		}
 		return config;
+	}
+
+	/**
+	 * Turns an address into a URL, reporting a bad one as an IOException.
+	 */
+	static URL toUrl(String url) throws IOException
+	{
+		try
+		{
+			return URI.create(url).toURL();
+		}
+		catch (IllegalArgumentException | MalformedURLException e)
+		{
+			throw new IOException("Not a usable address: " + url, e);
+		}
 	}
 }

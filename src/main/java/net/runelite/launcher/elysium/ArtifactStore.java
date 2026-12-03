@@ -11,7 +11,6 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -102,7 +101,7 @@ public final class ArtifactStore
 
 		Files.createDirectories(cacheDir);
 		Path partial = cacheDir.resolve(artifact.getName() + ".part");
-		HttpURLConnection con = (HttpURLConnection) new URL(artifact.getUrl()).openConnection();
+		HttpURLConnection con = (HttpURLConnection) ElysiumServer.toUrl(artifact.getUrl()).openConnection();
 		con.setRequestMethod("GET");
 		con.setConnectTimeout(CONNECT_TIMEOUT_MS);
 		con.setReadTimeout(READ_TIMEOUT_MS);
