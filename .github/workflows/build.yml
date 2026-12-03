@@ -31,7 +31,16 @@ jobs:
     - name: Make gradlew executable
       run: chmod +x ./gradlew
     - name: Build
-      run: ./gradlew build --no-daemon
+      run: |
+        set -e
+        for attempt in 1 2 3; do
+          if ./gradlew build --no-daemon; then
+            exit 0
+          fi
+          echo "::warning::gradle build attempt $attempt failed"
+          sleep $((attempt * 30))
+        done
+        exit 1
     - name: clone create-dmg
       run: git clone https://github.com/runelite/create-dmg -b runelite-1.0
     - name: build create-dmg
@@ -57,8 +66,8 @@ jobs:
       with:
         name: macos
         path: |
-          $GRADLE_APP_NAME-x64.dmg
-          $GRADLE_APP_NAME-aarch64.dmg
+          ${{ env.GRADLE_APP_NAME }}-x64.dmg
+          ${{ env.GRADLE_APP_NAME }}-aarch64.dmg
           app.tar
         if-no-files-found: error
 
@@ -103,7 +112,16 @@ jobs:
     - name: Make gradlew executable
       run: chmod +x ./gradlew
     - name: Build
-      run: ./gradlew build --no-daemon
+      run: |
+        set -e
+        for attempt in 1 2 3; do
+          if ./gradlew build --no-daemon; then
+            exit 0
+          fi
+          echo "::warning::gradle build attempt $attempt failed"
+          sleep $((attempt * 30))
+        done
+        exit 1
     - name: x64 installer
       shell: bash
       run: ./build-win64.sh "$GRADLE_APP_NAME" "$GRADLE_APP_NAME_LOWER"
@@ -143,7 +161,16 @@ jobs:
     - name: Make gradlew executable
       run: chmod +x ./gradlew
     - name: Build
-      run: ./gradlew build --no-daemon
+      run: |
+        set -e
+        for attempt in 1 2 3; do
+          if ./gradlew build --no-daemon; then
+            exit 0
+          fi
+          echo "::warning::gradle build attempt $attempt failed"
+          sleep $((attempt * 30))
+        done
+        exit 1
     - name: linux-x86_64
       run: |
         chmod +x ./build-linux-x86_64.sh
@@ -156,8 +183,8 @@ jobs:
       with:
         name: linux
         path: |
-          $GRADLE_APP_NAME.AppImage
-          $GRADLE_APP_NAME-aarch64.AppImage
+          ${{ env.GRADLE_APP_NAME }}.AppImage
+          ${{ env.GRADLE_APP_NAME }}-aarch64.AppImage
         if-no-files-found: error
 
   release:
