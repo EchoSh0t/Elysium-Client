@@ -39,7 +39,7 @@ import javax.swing.WindowConstants;
 public final class ElysiumHub
 {
 	private static final String SETTINGS_FILE = "elysium.json";
-	private static final String DEFAULT_SERVER = "http://127.0.0.1:8080";
+	private static final String DEFAULT_SERVER = "https://play.elysiumrs.com";
 
 	private final Path workDir;
 	private final Path settingsFile;

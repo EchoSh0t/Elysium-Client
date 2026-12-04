@@ -14,9 +14,7 @@ runs it.
    [releases](https://github.com/EchoSh0t/Elysium-Client/releases) page and
    unpack it.
 2. Start **Elysium**.
-3. Put the server address in the **Server** field, for example
-   `http://elysium.rs:8080`.
-4. Press **Play**.
+3. The **Server** field is already filled in with the Elysium server. Press **Play**.
 
 The first run downloads the client and its dependencies into `~/.elysium` and
 takes a few minutes. Later runs start straight away.
