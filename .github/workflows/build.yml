@@ -1,5 +1,11 @@
 name: Build
 
+# Three platform builds running at once get Maven Central to answer 429, so only
+# the newest run for a ref is worth finishing.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [main, elysium]
