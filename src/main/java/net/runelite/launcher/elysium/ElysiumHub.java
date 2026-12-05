@@ -60,7 +60,6 @@ import net.runelite.launcher.SplashScreen;
 @Slf4j
 public final class ElysiumHub
 {
-	private static final String WINDOW_TITLE = "Elysium";
 	private static final int WINDOW_WIDTH = 520;
 	private static final int WINDOW_HEIGHT = 420;
 	private static final int LOGO_WIDTH = 300;
@@ -168,7 +167,7 @@ public final class ElysiumHub
 		{
 		}
 
-		JFrame frame = new JFrame(WINDOW_TITLE);
+		JFrame frame = new JFrame(ElysiumMessages.WINDOW_TITLE);
 		frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 		frame.setIconImage(ElysiumHubTheme.load(LauncherProperties.getRuneLite128()));
 		frame.setContentPane(buildContent());
@@ -206,7 +205,7 @@ public final class ElysiumHub
 		c.gridy = 0;
 		centre.add(ElysiumHubTheme.wordmark(logo, LOGO_WIDTH, LOGO_HEIGHT), c);
 
-		playButton = ElysiumHubTheme.playButton("Play");
+		playButton = ElysiumHubTheme.playButton(ElysiumMessages.PLAY);
 		playButton.addActionListener(e -> onPlay());
 		c.gridy = 1;
 		c.insets = new Insets(18, 0, 0, 0);
@@ -238,10 +237,10 @@ public final class ElysiumHub
 		JPanel row = new JPanel(new GridBagLayout());
 		row.setOpaque(false);
 
-		JLabel prompt = new JLabel("Need an account?");
+		JLabel prompt = new JLabel(ElysiumMessages.NEED_ACCOUNT);
 		prompt.setForeground(ElysiumHubTheme.TEXT_DIM);
 
-		JButton register = ElysiumHubTheme.linkButton("Register");
+		JButton register = ElysiumHubTheme.linkButton(ElysiumMessages.REGISTER);
 		register.addActionListener(e -> LinkBrowser.browse(LauncherProperties.getRegisterLink()));
 
 		GridBagConstraints c = new GridBagConstraints();

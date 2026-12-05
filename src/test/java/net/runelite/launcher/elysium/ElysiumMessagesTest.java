@@ -59,6 +59,7 @@ public class ElysiumMessagesTest
 			{
 				continue;
 			}
+			field.setAccessible(true);
 			String message = (String) field.get(null);
 			Assert.assertTrue("The message " + field.getName() + " is not covered by the guard",
 				all.contains(message));

@@ -35,8 +35,10 @@ import java.util.List;
  * Every string the launcher puts in front of a player.
  *
  * <p>They live in one place so that they can be read at a glance, and so that
- * the test can prove that none of them names a server, a file or a URL. The
- * detail of a failure belongs in the log, not in the window.
+ * the test can prove that none of them names a server, a file or a URL. A
+ * message that is built rather than written out is built from these constants,
+ * so the guard still covers it. The detail of a failure belongs in the log, not
+ * in the window.
  */
 public final class ElysiumMessages
 {
@@ -49,6 +51,12 @@ public final class ElysiumMessages
 	public static final String CLOSED = "The game has closed";
 	public static final String FAILED_SERVER = "Could not start the game: the server could not be reached";
 	public static final String FAILED_CLIENT = "Could not start the game: the client could not be prepared";
+	public static final String CONNECTED = "Connected to Elysium";
+	public static final String CONNECTED_WORLD = "Connected to Elysium (world %d)";
+	public static final String WINDOW_TITLE = "Elysium";
+	public static final String PLAY = "Play";
+	public static final String NEED_ACCOUNT = "Need an account?";
+	public static final String REGISTER = "Register";
 
 	private ElysiumMessages()
 	{
@@ -59,7 +67,7 @@ public final class ElysiumMessages
 	 */
 	public static String connected(int worldId)
 	{
-		return worldId > 0 ? "Connected to Elysium (world " + worldId + ")" : "Connected to Elysium";
+		return worldId > 0 ? String.format(CONNECTED_WORLD, worldId) : CONNECTED;
 	}
 
 	/**
@@ -86,6 +94,7 @@ public final class ElysiumMessages
 		{
 			try
 			{
+				field.setAccessible(true);
 				messages.add((String) field.get(null));
 			}
 			catch (IllegalAccessException e)
