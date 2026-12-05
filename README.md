@@ -7,6 +7,8 @@ It is a small desktop app: press Play, and the game starts. Under the hood it
 finds the server, downloads the pinned RuneLite client, patches that client for
 the server it is about to play on, and runs it.
 
+What changed in each release is listed in [CHANGELOG.md](CHANGELOG.md).
+
 ## Using it
 
 1. Download the build for your platform from the
@@ -74,8 +76,10 @@ Windows ones produce an InnoSetup installer. GitHub Actions builds all of them
 on every push, and tags a release publish the installers.
 
 Every release also carries `Elysium.jar`: the launcher on its own, with no
-installer and no bundled JRE. It runs anywhere a JDK 21 or newer is installed,
-which is the fallback when an installer will not run on a machine.
+installer and no bundled JRE. It runs anywhere a Java 11 or newer runtime is
+installed, which is the fallback when an installer will not run on a machine.
+The client it starts is Java 11 bytecode, so 11 is the floor; the build itself
+needs a JDK 21.
 
 ```bash
 java -jar Elysium.jar
