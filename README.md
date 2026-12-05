@@ -1,12 +1,11 @@
 # Elysium
 
-The launcher for [Elysium](https://elysium.rs), an Old School RuneScape private
+The launcher for [Elysium](https://elysiumrs.com), an Old School RuneScape private
 server.
 
-It is a small desktop app: put in the address of an Elysium server, press Play,
-and the game starts. Under the hood it finds the server, downloads the pinned
-RuneLite client, patches that client for the server it is about to play on, and
-runs it.
+It is a small desktop app: press Play, and the game starts. Under the hood it
+finds the server, downloads the pinned RuneLite client, patches that client for
+the server it is about to play on, and runs it.
 
 ## Using it
 
@@ -14,7 +13,7 @@ runs it.
    [releases](https://github.com/EchoSh0t/Elysium-Client/releases) page and
    unpack it.
 2. Start **Elysium**.
-3. The **Server** field is already filled in with the Elysium server. Press **Play**.
+3. Press **Play**.
 
 The first run downloads the client and its dependencies into `~/.elysium` and
 takes a few minutes. Later runs start straight away.
@@ -35,8 +34,11 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 21)
 That produces `build/libs/Elysium.jar`, which runs on its own:
 
 ```bash
-java -jar build/libs/Elysium.jar --play --server http://127.0.0.1:8080
+java -jar build/libs/Elysium.jar --play
 ```
+
+The server address is compiled into the build. To play against another
+server, build with `./gradlew build -Pserver=http://127.0.0.1:8080`.
 
 `--play` skips the window and starts the client straight away, which is what
 the packaging and the smoke test use.

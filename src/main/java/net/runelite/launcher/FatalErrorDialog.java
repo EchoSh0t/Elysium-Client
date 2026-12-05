@@ -156,7 +156,6 @@ public class FatalErrorDialog extends JDialog
 		{
 			LinkBrowser.open(Launcher.LOGS_DIR.toString());
 		});
-		addButton("Get help on Discord", () -> LinkBrowser.browse(LauncherProperties.getDiscordInvite()));
 		addButton("Troubleshooting steps", () -> LinkBrowser.browse(LauncherProperties.getTroubleshootingLink()));
 
 		pane.add(rightColumn, BorderLayout.EAST);
