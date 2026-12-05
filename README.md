@@ -43,6 +43,19 @@ server, build with `./gradlew build -Pserver=http://127.0.0.1:8080`.
 `--play` skips the window and starts the client straight away, which is what
 the packaging and the smoke test use.
 
+### The artwork
+
+The icon, the splash and the wordmark are rendered from the site's own
+artwork by `tools/build-elysium-assets.py`, and the results are committed.
+It needs [Pillow](https://pillow.readthedocs.io/), and the Apple icon needs
+macOS, because only macOS has `iconutil` to write an `.icns`. Every icon is
+rendered at the size it is used at, so the small ones stay sharp.
+
+```bash
+pip install Pillow
+python3 tools/build-elysium-assets.py
+```
+
 ### Distributables
 
 The platform packages are built with [packr](https://github.com/runelite/packr),

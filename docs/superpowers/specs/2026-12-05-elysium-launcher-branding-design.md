@@ -249,7 +249,10 @@ other.
 
 Rendering is done by a new script, `tools/build-elysium-assets.py`, so the binaries can be
 regenerated when the site artwork changes rather than being redrawn by hand. It uses Pillow
-and `iconutil` for the `.icns`. The rendered files are committed.
+and `iconutil` for the `.icns`, which means the Apple icon can only be rebuilt on macOS.
+Every icon is rendered at the size it is used at rather than downscaled from one bitmap, and
+the script checks that the `.png`, `.ico` and `.icns` files it wrote really hold the sizes
+they should. The rendered files are committed.
 
 ## 8. Links and the error dialog
 
@@ -321,7 +324,7 @@ Each step is verifiable on its own and is committed on its own.
 
 | Risk | Mitigation |
 |---|---|
-| The star reads badly at 16 pixels | The 128 canvas keeps the star at 120 pixels and the platform icons are rendered per size, not downscaled from one bitmap |
+| The star reads badly at 16 pixels | The 128 canvas keeps the star at 120 pixels, and every platform icon is rendered at the size it is used at rather than downscaled from one bitmap; at 64 pixels and below the star is drawn larger and without the glow, and at 32 pixels and below its points are kept solid |
 | The wordmark is too tall for the window | The splash canvas and the window label both scale it explicitly rather than letting Swing lay it out at its natural size |
 | A player cannot point the launcher at a second server | Deliberate. The build flag exists for development; a second server means a second build |
 | An old `elysium.json` is left behind | Nothing reads it; it is harmless |
