@@ -46,6 +46,8 @@ public class LauncherProperties
 	private static final String APP_NAME = "runelite.name";
 	private static final String APP_NAME_LOWER = "runelite.name.lower";
 	private static final String WEBSITE = "runelite.website";
+	private static final String SERVER = "runelite.server";
+	private static final String REGISTER_LINK = "runelite.register.link";
 	private static final String COLOR_SCHEME = "runelite.color";
 
 	private static final Properties properties = new Properties();
@@ -127,6 +129,16 @@ public class LauncherProperties
 	public static String getWebsite()
 	{
 		return properties.getProperty(WEBSITE);
+	}
+
+	public static String getServer()
+	{
+		return properties.getProperty(SERVER);
+	}
+
+	public static String getRegisterLink()
+	{
+		return properties.getProperty(REGISTER_LINK);
 	}
 
 	public static String getRuneLiteSplash()
