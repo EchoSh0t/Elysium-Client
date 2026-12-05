@@ -190,12 +190,12 @@ $colorButton.Size = New-Object System.Drawing.Size(130, 28)
 Set-DarkControl $colorButton
 $form.Controls.Add($colorButton)
 
-$colorSelected = $false
+$script:colorSelected = $false
 try {
     if ($defaults['colorScheme']) {
         $color = [System.Drawing.ColorTranslator]::FromHtml($defaults['colorScheme'])
         $colorBox.BackColor = $color
-        $colorSelected = $true
+        $script:colorSelected = $true
     }
 } catch {}
 
@@ -203,7 +203,7 @@ $colorButton.Add_Click({
     $colorDialog = New-Object System.Windows.Forms.ColorDialog
     if ($colorDialog.ShowDialog() -eq "OK") {
         $colorBox.BackColor = $colorDialog.Color
-        $colorSelected = $true
+        $script:colorSelected = $true
         ValidateForm
     }
 })
@@ -235,31 +235,21 @@ function Resize-Image {
 }
 
 function Save-IconFile($bitmap, $filePath) {
-    # Resize to 128x128 (if needed)
-    $size = 128
-    if ($bitmap.Width -ne $size -or $bitmap.Height -ne $size) {
-        $resized = New-Object System.Drawing.Bitmap $size, $size
-        $graphics = [System.Drawing.Graphics]::FromImage($resized)
-        $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-        $graphics.DrawImage($bitmap, 0, 0, $size, $size)
-        $graphics.Dispose()
-    }
-    else {
-        $resized = $bitmap
-    }
+    # A Windows icon holds every size the shell asks for, not just one, so
+    # that the small sizes stay sharp.
+    $sizes = @(16, 32, 48, 64, 128, 256)
 
-    # Convert bitmap to PNG bytes
-    $msPng = New-Object System.IO.MemoryStream
-    $resized.Save($msPng, [System.Drawing.Imaging.ImageFormat]::Png)
-    $pngBytes = $msPng.ToArray()
-    $msPng.Dispose()
-
-    if ($resized -ne $bitmap) {
+    $entries = @()
+    foreach ($size in $sizes) {
+        $resized = Resize-Image $bitmap $size $size
+        $msPng = New-Object System.IO.MemoryStream
+        $resized.Save($msPng, [System.Drawing.Imaging.ImageFormat]::Png)
+        $entries += @{ Size = $size; Bytes = $msPng.ToArray() }
+        $msPng.Dispose()
         $resized.Dispose()
     }
 
-    # Write ICO file structure for a single PNG icon
-
+    # Write the ICO file structure for the PNG images
     $fs = [System.IO.File]::Open($filePath, [System.IO.FileMode]::Create)
     $bw = New-Object System.IO.BinaryWriter $fs
 
@@ -267,20 +257,28 @@ function Save-IconFile($bitmap, $filePath) {
         # ICONDIR header (6 bytes)
         $bw.Write([UInt16]0)        # Reserved, must be 0
         $bw.Write([UInt16]1)        # Type 1 = icon
-        $bw.Write([UInt16]1)        # One image
+        $bw.Write([UInt16]$entries.Count)
 
-        # ICONDIRENTRY (16 bytes)
-        $bw.Write([byte]128)        # Width (128)
-        $bw.Write([byte]128)        # Height (128)
-        $bw.Write([byte]0)          # ColorCount (0 for PNG)
-        $bw.Write([byte]0)          # Reserved
-        $bw.Write([UInt16]1)        # Planes (1)
-        $bw.Write([UInt16]32)       # BitCount (32-bit)
-        $bw.Write([UInt32]$pngBytes.Length) # Size of PNG data
-        $bw.Write([UInt32]22)       # Offset of image data (6 + 16)
+        # The image data starts after the directory and one entry per image
+        $offset = 6 + (16 * $entries.Count)
+        foreach ($entry in $entries) {
+            $side = $entry.Size
+            if ($side -ge 256) { $side = 0 }    # 256 does not fit in a byte
+            $bw.Write([byte]$side)              # Width
+            $bw.Write([byte]$side)              # Height
+            $bw.Write([byte]0)                  # ColorCount (0 for PNG)
+            $bw.Write([byte]0)                  # Reserved
+            $bw.Write([UInt16]1)                # Planes (1)
+            $bw.Write([UInt16]32)               # BitCount (32-bit)
+            $bw.Write([UInt32]$entry.Bytes.Length) # Size of PNG data
+            $bw.Write([UInt32]$offset)          # Offset of image data
+            $offset += $entry.Bytes.Length
+        }
 
-        # Write PNG image data
-        $bw.Write($pngBytes)
+        # Write the PNG image data
+        foreach ($entry in $entries) {
+            $bw.Write($entry.Bytes)
+        }
     }
     finally {
         $bw.Close()
@@ -296,10 +294,10 @@ function ValidateForm {
             $missing += $field.Label
         }
     }
-    if (-not $colorSelected) {
+    if (-not $script:colorSelected) {
         $missing += "Colour scheme"
     }
-    if (-not $imageValid) {
+    if (-not $script:imageValid) {
         $missing += "Image"
     }
     if ($missing.Count -eq 0) {
@@ -322,7 +320,7 @@ foreach ($tb in $inputs.Values) {
 }
 
 # Image validation and loading
-$imageValid = $false
+$script:imageValid = $false
 $imagePath = "src/main/resources/net/runelite/launcher/elysium_splash.png"
 if (Test-Path $imagePath) {
     try {
@@ -331,7 +329,7 @@ if (Test-Path $imagePath) {
             $imagePreview.Image = $img
             $imageStatus.Text = "✅ Valid image: $($img.Width)x$($img.Height)"
             $imageStatus.ForeColor = $successColor
-            $imageValid = $true
+            $script:imageValid = $true
             $imagePathBox.Text = $imagePath
         }
     } catch {}
@@ -348,32 +346,23 @@ $imageButton.Add_Click({
                 $imagePreview.Image = $img
                 $imageStatus.Text = "✅ Valid image: $($img.Width)x$($img.Height)"
                 $imageStatus.ForeColor = $successColor
-                $imageValid = $true
+                $script:imageValid = $true
                 $errorLabel.Text = ""
             } else {
                 $imageStatus.Text = ""
                 $errorLabel.Text = "❌ Image must be ≥$($minImageSize)x$($minImageSize)"
-                $imageValid = $false
+                $script:imageValid = $false
                 $imagePreview.Image = $null
             }
         } catch {
             $imageStatus.Text = ""
             $errorLabel.Text = "❌ Error loading image"
-            $imageValid = $false
+            $script:imageValid = $false
         }
         ValidateForm
     }
 })
 
-
-function Resize-Image($img, $width, $height) {
-    $bmp = New-Object System.Drawing.Bitmap $width, $height
-    $graphics = [System.Drawing.Graphics]::FromImage($bmp)
-    $graphics.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-    $graphics.DrawImage($img, 0, 0, $width, $height)
-    $graphics.Dispose()
-    return $bmp
-}
 
 # Submit button click handler
 $submitButton.Add_Click({
