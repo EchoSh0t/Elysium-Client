@@ -28,6 +28,8 @@ import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.WindowConstants;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * The Elysium launcher.
@@ -40,6 +42,7 @@ public final class ElysiumHub
 {
 	private static final String SETTINGS_FILE = "elysium.json";
 	private static final String DEFAULT_SERVER = "https://play.elysiumrs.com";
+	private static final Logger logger = LoggerFactory.getLogger(ElysiumHub.class);
 
 	private final Path workDir;
 	private final Path settingsFile;
@@ -185,13 +188,24 @@ public final class ElysiumHub
 
 	private int play(String serverUrl, ElysiumClient.Progress progress)
 	{
-		progress.status("Looking up " + serverUrl);
+		progress.status(ElysiumMessages.CONNECTING);
+
+		ElysiumServer server;
 		try
 		{
-			ElysiumServer server = ElysiumServer.discover(serverUrl);
-			progress.status("Connected to " + server.getBaseUrl()
-				+ (server.getWorldId() > 0 ? " (world " + server.getWorldId() + ")" : ""));
+			server = ElysiumServer.discover(serverUrl);
+		}
+		catch (IOException e)
+		{
+			logger.warn("Could not reach the Elysium server", e);
+			progress.status(ElysiumMessages.FAILED_SERVER);
+			return 1;
+		}
 
+		progress.status(ElysiumMessages.connected(server.getWorldId()));
+
+		try
+		{
 			writeSettings(server.getBaseUrl());
 
 			ElysiumClient client = new ElysiumClient(workDir);
@@ -201,7 +215,8 @@ public final class ElysiumHub
 		}
 		catch (IOException e)
 		{
-			progress.status("Could not start the client: " + e.getMessage());
+			logger.warn("Could not start the Elysium client", e);
+			progress.status(ElysiumMessages.FAILED_CLIENT);
 			return 1;
 		}
 	}

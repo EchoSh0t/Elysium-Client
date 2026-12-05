@@ -25,7 +25,18 @@ public final class ElysiumClient
 	/** Reports what the launcher is doing, for the status window. */
 	public interface Progress
 	{
+		/**
+		 * A step of the launch, named in plain language.
+		 */
 		void status(String message);
+
+		/**
+		 * How far the current step has got. A total of zero or less means the
+		 * step has no measurable progress and the bar is indeterminate.
+		 */
+		default void fraction(int done, int total)
+		{
+		}
 	}
 
 	private static final String CLIENT_MAIN_CLASS = "net.runelite.client.RuneLite";
@@ -83,47 +94,45 @@ public final class ElysiumClient
 		Files.createDirectories(patchedDir);
 
 		List<Path> classpath = new ArrayList<>();
-		Artifact clientArtifact = null;
-		Artifact injectedArtifact = null;
-		Artifact apiArtifact = null;
+		Path clientJar = null;
+		Path injectedJar = null;
+		Path apiJar = null;
 		List<Path> dependencies = new ArrayList<>();
 
 		List<Artifact> selected = store.forPlatform(platform);
+		progress.status(ElysiumMessages.DOWNLOADING);
+		int done = 0;
 		for (Artifact artifact : selected)
 		{
-			progress.status("Downloading " + artifact.getName());
 			Path file = store.materialize(artifact, cacheDir);
 			switch (artifact.getRole())
 			{
 				case "client":
-					clientArtifact = artifact;
+					clientJar = file;
 					break;
 				case "injected":
-					injectedArtifact = artifact;
+					injectedJar = file;
 					break;
 				case "api":
-					apiArtifact = artifact;
+					apiJar = file;
 					break;
 				default:
 					dependencies.add(file);
 					break;
 			}
+			progress.fraction(++done, selected.size());
 		}
 
-		if (clientArtifact == null || injectedArtifact == null || apiArtifact == null)
+		if (clientJar == null || injectedJar == null || apiJar == null)
 		{
 			throw new IOException("The artifact manifest is missing the RuneLite client jars");
 		}
 
-		Path clientJar = store.materialize(clientArtifact, cacheDir);
-		Path injectedJar = store.materialize(injectedArtifact, cacheDir);
-		Path apiJar = store.materialize(apiArtifact, cacheDir);
-
-		progress.status("Patching the client for " + server.getBaseUrl());
-		Path patchedClient = patchedDir.resolve(clientArtifact.getName());
+		progress.status(ElysiumMessages.PREPARING);
+		Path patchedClient = patchedDir.resolve(clientJar.getFileName().toString());
 		ClientPatcher.patchRuneLiteClient(clientJar, patchedClient, "Elysium", server.getJavConfigUrl());
 
-		Path patchedInjected = patchedDir.resolve(injectedArtifact.getName());
+		Path patchedInjected = patchedDir.resolve(injectedJar.getFileName().toString());
 		ClientPatcher.patchInjectedClient(injectedJar, patchedInjected, server.getModulus());
 
 		classpath.add(patchedClient);
@@ -162,7 +171,7 @@ public final class ElysiumClient
 		Files.createDirectories(log.getParent());
 		builder.redirectOutput(log.toFile());
 
-		progress.status("Starting the client");
+		progress.status(ElysiumMessages.STARTING);
 		Process process = builder.start();
 		return process;
 	}
