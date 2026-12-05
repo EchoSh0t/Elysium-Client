@@ -144,7 +144,7 @@ tasks.register<Copy>("filterPackr") {
         include("*.json")
         filter { line ->
             line.replace(
-                "RuneLite.jar",
+                "Elysium.jar",
                 "${project.extra["finalName"]}.jar"
             )
         }
