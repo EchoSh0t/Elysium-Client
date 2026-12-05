@@ -2,6 +2,7 @@
 build
 .idea
 ElysiumSetup*.exe
+.superpowers/
 
 # Packaging leftovers
 *.tar.gz
