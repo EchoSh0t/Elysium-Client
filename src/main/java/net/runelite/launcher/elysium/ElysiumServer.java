@@ -6,7 +6,9 @@ package net.runelite.launcher.elysium;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.io.Reader;
 import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URI;
@@ -26,6 +28,12 @@ public final class ElysiumServer
 {
 	/** jav_config key holding the server's RSA modulus, 256 lowercase hex chars. */
 	public static final String MODULUS_KEY = "elysium_modulus";
+
+	/** jav_config key holding the world the player joins. */
+	private static final String WORLD_KEY = "param=12";
+
+	/** jav_config key prefix of a numbered parameter. */
+	private static final String PARAM_KEY = "param";
 
 	private static final int MODULUS_HEX_CHARS = 256;
 	private static final int HTTP_TIMEOUT_MS = 20_000;
@@ -95,21 +103,31 @@ public final class ElysiumServer
 				+ MODULUS_HEX_CHARS + " hex chars, got " + modulus.length());
 		}
 
-		int worldId = -1;
-		String world = config.get("param=12");
-		if (world != null)
-		{
-			try
-			{
-				worldId = Integer.parseInt(world.trim());
-			}
-			catch (NumberFormatException ignored)
-			{
-			}
-		}
+		int worldId = worldId(config);
 
 		return new ElysiumServer(root, javConfigUrl, modulus, worldId,
 			config.getOrDefault("codebase", root));
+	}
+
+	/**
+	 * The world the player is about to join, or -1 when the server does not
+	 * publish one.
+	 */
+	static int worldId(Map<String, String> config)
+	{
+		String world = config.get(WORLD_KEY);
+		if (world == null)
+		{
+			return -1;
+		}
+		try
+		{
+			return Integer.parseInt(world.trim());
+		}
+		catch (NumberFormatException ignored)
+		{
+			return -1;
+		}
 	}
 
 	/**
@@ -144,24 +162,50 @@ public final class ElysiumServer
 		con.setReadTimeout(HTTP_TIMEOUT_MS);
 		con.setRequestProperty("User-Agent", "Elysium-Launcher");
 
+		try (InputStream in = con.getInputStream())
+		{
+			return parse(new InputStreamReader(in, StandardCharsets.UTF_8));
+		}
+		finally
+		{
+			con.disconnect();
+		}
+	}
+
+	/**
+	 * Reads a jav_config into its keys and values.
+	 *
+	 * <p>The config numbers its parameters, so a parameter line reads
+	 * {@code param=<n>=<value>} and is keyed by the numbered part. Every other
+	 * line is a plain key whose value may itself hold an equals sign, so those
+	 * are split on the first one only.
+	 */
+	static Map<String, String> parse(Reader reader) throws IOException
+	{
 		Map<String, String> config = new LinkedHashMap<>();
-		try (BufferedReader reader = new BufferedReader(
-			new InputStreamReader(con.getInputStream(), StandardCharsets.UTF_8)))
+		try (BufferedReader lines = new BufferedReader(reader))
 		{
 			String line;
-			while ((line = reader.readLine()) != null)
+			while ((line = lines.readLine()) != null)
 			{
 				int split = line.indexOf('=');
 				if (split <= 0)
 				{
 					continue;
 				}
-				config.put(line.substring(0, split), line.substring(split + 1));
+				String key = line.substring(0, split);
+				String value = line.substring(split + 1);
+				if (PARAM_KEY.equals(key))
+				{
+					int numbered = value.indexOf('=');
+					if (numbered >= 0)
+					{
+						key = key + "=" + value.substring(0, numbered);
+						value = value.substring(numbered + 1);
+					}
+				}
+				config.put(key, value);
 			}
-		}
-		finally
-		{
-			con.disconnect();
 		}
 		return config;
 	}

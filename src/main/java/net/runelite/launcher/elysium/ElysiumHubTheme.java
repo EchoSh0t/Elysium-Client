@@ -12,6 +12,7 @@ import java.awt.GradientPaint;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.Insets;
 import java.awt.RadialGradientPaint;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
@@ -47,6 +48,10 @@ public final class ElysiumHubTheme
 
 	private static final String RESOURCE_ROOT = "/net/runelite/launcher/";
 	private static final int GLOW_ALPHA = 0x33;
+	private static final int BUTTON_HEIGHT = 40;
+
+	/** The corner arc, in the diameter form RoundRectangle2D asks for. */
+	private static final int BUTTON_CORNER = 6;
 
 	private ElysiumHubTheme()
 	{
@@ -102,7 +107,7 @@ public final class ElysiumHubTheme
 	}
 
 	/**
-	 * The wordmark, scaled to fit a box.
+	 * The wordmark.
 	 */
 	public static JLabel wordmark(BufferedImage image, int width, int height)
 	{
@@ -120,6 +125,7 @@ public final class ElysiumHubTheme
 		class PaintButton extends JButton
 		{
 			boolean hovered;
+			boolean pressed;
 
 			PaintButton(String text)
 			{
@@ -134,10 +140,11 @@ public final class ElysiumHubTheme
 				int width = getWidth();
 				int height = getHeight();
 				g2.setColor(new Color(ACCENT.getRed(), ACCENT.getGreen(), ACCENT.getBlue(), 0x55));
-				g2.fill(new RoundRectangle2D.Float(-2, -2, width + 4, height + 4, 16, 16));
-				g2.setPaint(new GradientPaint(0, 0, hovered ? ACCENT.brighter() : ACCENT,
-					0, height, ACCENT_DARK));
-				g2.fill(new RoundRectangle2D.Float(0, 0, width, height, 12, 12));
+				g2.fill(new RoundRectangle2D.Float(-2, -2, width + 4, height + 4, 10, 10));
+				Color top = pressed ? ACCENT_DARK.brighter() : hovered ? ACCENT.brighter() : ACCENT;
+				Color bottom = pressed ? ACCENT_DARK.darker() : ACCENT_DARK;
+				g2.setPaint(new GradientPaint(0, 0, top, 0, height, bottom));
+				g2.fill(new RoundRectangle2D.Float(0, 0, width, height, BUTTON_CORNER, BUTTON_CORNER));
 				g2.dispose();
 				super.paintComponent(g);
 			}
@@ -150,6 +157,7 @@ public final class ElysiumHubTheme
 		button.setFocusPainted(false);
 		button.setForeground(Color.WHITE);
 		button.setFont(button.getFont().deriveFont(Font.BOLD, 13f));
+		button.setPreferredSize(new Dimension(0, BUTTON_HEIGHT));
 		button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		button.addMouseListener(new MouseAdapter()
 		{
@@ -168,12 +176,28 @@ public final class ElysiumHubTheme
 				source.hovered = false;
 				source.repaint();
 			}
+
+			@Override
+			public void mousePressed(MouseEvent e)
+			{
+				PaintButton source = (PaintButton) e.getSource();
+				source.pressed = true;
+				source.repaint();
+			}
+
+			@Override
+			public void mouseReleased(MouseEvent e)
+			{
+				PaintButton source = (PaintButton) e.getSource();
+				source.pressed = false;
+				source.repaint();
+			}
 		});
 		return button;
 	}
 
 	/**
-	 * The Register link: text only, underlined, with no button chrome.
+	 * The Register link.
 	 */
 	public static JButton linkButton(String text)
 	{
@@ -182,6 +206,8 @@ public final class ElysiumHubTheme
 		button.setBorderPainted(false);
 		button.setOpaque(false);
 		button.setFocusPainted(false);
+		button.setBorder(null);
+		button.setMargin(new Insets(0, 0, 0, 0));
 		button.setForeground(new Color(0xb4, 0xcf, 0xff));
 		button.setFont(button.getFont().deriveFont(12f));
 		button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -225,6 +251,7 @@ public final class ElysiumHubTheme
 			}
 		};
 		bar.setOpaque(false);
+		bar.setBorderPainted(false);
 		bar.setMaximum(1);
 		bar.setValue(0);
 		bar.setPreferredSize(new Dimension(0, 6));

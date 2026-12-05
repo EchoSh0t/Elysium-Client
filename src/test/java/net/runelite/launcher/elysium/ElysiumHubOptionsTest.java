@@ -22,6 +22,20 @@ public class ElysiumHubOptionsTest
 	}
 
 	@Test
+	public void testAShortHelpFlagIsRecognised()
+	{
+		Assert.assertTrue(ElysiumHub.parseArgs(new String[]{"-h"}).help);
+	}
+
+	@Test
+	public void testPlaySurvivesAServerArgument()
+	{
+		ElysiumHub.Options options = ElysiumHub.parseArgs(new String[]{"--play", "--server", "http://127.0.0.1:9"});
+		Assert.assertTrue(options.play);
+		Assert.assertFalse(options.help);
+	}
+
+	@Test
 	public void testAServerArgumentIsIgnored()
 	{
 		ElysiumHub.Options options = ElysiumHub.parseArgs(new String[]{"--server", "http://127.0.0.1:9"});

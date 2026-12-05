@@ -106,10 +106,31 @@ public final class ElysiumHub
 
 		if (options.play)
 		{
-			System.exit(hub.play(message -> System.out.println(message)));
+			System.exit(hub.play(new ConsoleProgress()));
 		}
 
 		SwingUtilities.invokeLater(hub::show);
+	}
+
+	/**
+	 * Prints what the launcher is doing, for the command line.
+	 */
+	private static final class ConsoleProgress implements ElysiumClient.Progress
+	{
+		private String message = "";
+
+		@Override
+		public void status(String message)
+		{
+			this.message = message;
+			System.out.println(message);
+		}
+
+		@Override
+		public void fraction(int done, int total)
+		{
+			System.out.println(message + " (" + done + " of " + total + ")");
+		}
 	}
 
 	private void show()
@@ -168,6 +189,7 @@ public final class ElysiumHub
 
 		statusLabel = new JLabel(ElysiumMessages.READY);
 		statusLabel.setForeground(ElysiumHubTheme.TEXT_DIM);
+		statusLabel.setFont(statusLabel.getFont().deriveFont(11.5f));
 		statusLabel.setHorizontalAlignment(JLabel.LEFT);
 		c.gridy = 4;
 		c.insets = new Insets(8, 0, 0, 0);
@@ -190,11 +212,9 @@ public final class ElysiumHub
 
 		GridBagConstraints c = new GridBagConstraints();
 		c.gridx = 0;
-		c.weightx = 1;
-		c.anchor = GridBagConstraints.LINE_END;
+		c.anchor = GridBagConstraints.CENTER;
 		row.add(prompt, c);
 		c.gridx = 1;
-		c.weightx = 0;
 		c.insets = new Insets(0, 6, 0, 0);
 		row.add(register, c);
 		return row;
