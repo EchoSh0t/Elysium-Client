@@ -37,7 +37,8 @@ import java.util.List;
  * <p>They live in one place so that they can be read at a glance, and so that
  * the test can prove that none of them names a server, a file or a URL. A
  * message that is built rather than written out is built from these constants,
- * so the guard still covers it. The detail of a failure belongs in the log, not
+ * so the guard still covers it. The name of the launcher itself comes from the
+ * build rather than from here. The detail of a failure belongs in the log, not
  * in the window.
  */
 public final class ElysiumMessages
@@ -57,6 +58,7 @@ public final class ElysiumMessages
 	public static final String PLAY = "Play";
 	public static final String NEED_ACCOUNT = "Need an account?";
 	public static final String REGISTER = "Register";
+	public static final String LOADING = "Loading";
 
 	private ElysiumMessages()
 	{

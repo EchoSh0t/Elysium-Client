@@ -46,6 +46,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.plaf.basic.BasicProgressBarUI;
 import lombok.extern.slf4j.Slf4j;
 import lombok.var;
+import net.runelite.launcher.elysium.ElysiumMessages;
 
 @Slf4j
 public class SplashScreen extends JFrame implements ActionListener
@@ -58,13 +59,13 @@ public class SplashScreen extends JFrame implements ActionListener
 
 	private static SplashScreen INSTANCE;
 
-	private final JLabel action = new JLabel("Loading");
+	private final JLabel action = new JLabel(ElysiumMessages.LOADING);
 	private final JProgressBar progress = new JProgressBar();
 	private final JLabel subAction = new JLabel();
 	private final Timer timer;
 
 	private volatile double overallProgress = 0;
-	private volatile String actionText = "Loading";
+	private volatile String actionText = ElysiumMessages.LOADING;
 	private volatile String subActionText = "";
 	private volatile String progressText = null;
 
