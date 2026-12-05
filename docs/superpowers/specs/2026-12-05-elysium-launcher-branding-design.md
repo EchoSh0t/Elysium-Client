@@ -301,10 +301,10 @@ Each step is verifiable on its own and is committed on its own.
 
 | Step | Produces | Verified by |
 |---|---|---|
-| 1. Configuration | The server property, the fixed domain, the new link properties | The built jar's `launcher.properties` holds `runelite.server=https://play.elysiumrs.com` and no `runelite.discord.invite` |
+| 1. Configuration | The server property, the fixed domain, the new link properties | The built jar's `launcher.properties` holds `runelite.server=https://play.elysiumrs.com` and `runelite.website=elysiumrs.com` |
 | 2. Artwork | The script and the regenerated icons and splash | Each rendered file opens and shows the star or the wordmark; the `.icns` still builds an `.app` |
 | 3. The window | The new hub, the theme class, the progress plumbing | The window opens with the wordmark, Play, Register and a bar; Play runs the bar through every step and starts the client |
-| 4. The error dialog | The Discord button removed | The crash dialog shows the download and troubleshooting buttons and no Discord button |
+| 4. The links | The Discord key, its accessor and the button that reads it, all removed together | The crash dialog shows the download and troubleshooting buttons and no Discord button, and the built jar's `launcher.properties` holds no `runelite.discord.invite` |
 | 5. Packaging | A rebuilt, signed and notarised macOS `.dmg` | `spctl` accepts the artifact and the staple validates |
 
 ## 11. Out of scope
