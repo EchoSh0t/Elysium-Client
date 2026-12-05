@@ -27,6 +27,7 @@ Verified against the working tree before designing, not assumed:
 | The macOS icon is branded but is a different mark | `osx/elysium.icns` is 1024x1024, a neon cyan compass on navy; the website's mark is a silver-blue star |
 | Windows and Linux carry the same compass | `native/src/win32/elysium.ico` and `innosetup/elysium.ico` are 256x256, `appimage/elysium.png` is 128x128, all showing the compass on a dark circle |
 | The website artwork is tightly cropped | `elysium-logo.png` is 1200x758 RGBA with content 1195x758; `elysium-star.png` is 237x256 RGBA with content filling the frame |
+| The site has the same mark at a usable size | `website/src/app/icon.png` is 512x512 RGBA and holds the same star, which is the source for the app icon |
 | The site palette is already defined | `website/src/app/globals.css`: `--color-night-950 #05070f`, `--color-night-900 #0a0f1e`, `--color-star-300 #b4cfff`, `--color-star-500 #74a2f2`, `--color-star-700 #3a5594`, `--color-mist #e4ebf8`, `--color-mist-dim #9ba8c6` |
 | The launcher's website domain is wrong | `gradle.properties` has `website=elysium.rs`; the live site is `elysiumrs.com`. It feeds the Discord invite, the troubleshooting link, the download link and the Windows installer's `AppSupportURL` |
 | The Discord and troubleshooting links point at routes the site does not have | `launcher.properties` builds `https://${project.website}/redirect/launcher/discord` and `.../troubleshooting`; the site has no `redirect` route |
@@ -211,20 +212,39 @@ launcher needs.
 
 | Source | Target | Treatment |
 |---|---|---|
-| `elysium-star.png` | `src/main/resources/net/runelite/launcher/elysium_128.png` | 128x128 transparent canvas, the star scaled to 120 tall and centred |
+| `elysium-logo.png` (1200x758) | `src/main/resources/net/runelite/launcher/elysium_logo.png` | 600x380, the wordmark at twice the size the window uses, so it stays sharp on a Retina screen |
 | `elysium-logo.png` | `src/main/resources/net/runelite/launcher/elysium_splash.png` | 200x200 transparent canvas, the wordmark scaled to 180 wide and centred |
-| `elysium-star.png` | `osx/elysium.icns` | The existing icon's background and framing, with the star replacing the compass emblem |
-| `elysium-star.png` | `native/src/win32/elysium.ico` | As above, at 16, 32, 48, 64, 128 and 256 pixels |
-| `elysium-star.png` | `innosetup/elysium.ico` | As above |
-| `elysium-star.png` | `appimage/elysium.png` | As above, at 128x128, which is the size the AppImage installs it at |
+| `elysium-star.png` (512x512) | `src/main/resources/net/runelite/launcher/elysium_128.png` | 128x128 transparent canvas, the star scaled to 120 tall and centred |
+| `elysium-star.png` | `osx/elysium.icns` | 1024x1024, drawn as the artwork below |
+| `elysium-star.png` | `native/src/win32/elysium.ico` | The same artwork at 16, 32, 48, 64, 128 and 256 pixels |
+| `elysium-star.png` | `innosetup/elysium.ico` | The same artwork |
+| `elysium-star.png` | `appimage/elysium.png` | The same artwork at 128x128, which is the size the AppImage installs it at |
+
+The star is taken from the site's own 512x512 app icon, `website/src/app/icon.png`, which is the
+same mark as `website/public/elysium-star.png` at a resolution that survives a 1024x1024
+icon. The 237x256 copy is not used, because enlarging it would soften the mark.
+
+**The app icon is drawn, not swapped.** The existing icons are a neon compass over a dark
+background, and the compass is drawn straight into the pixels, so it cannot be lifted out and
+replaced. The new icon is composed from the site's palette instead:
+
+- A 1024x1024 rounded square, the corner radius at 22% of the width, which is the shape macOS
+  has used since Big Sur. The corners outside it are transparent for the `.icns`.
+- A vertical gradient from `#0f1528` to `#05070f` behind the mark.
+- A soft radial glow in `#74a2f2` behind the star, so the mark sits in light the way the old
+  compass did.
+- The star at 52% of the width, centred.
+
+The Windows and Linux icons are the same artwork, so the mark and its weight are identical on
+every platform.
 
 The splash background moves from `#1e1e1e` to the site's `#05070f`, so the wordmark sits on
 the same colour as the hub window. The splash is undecorated and its layout is absolute, so
 the 200x200 canvas is all that has to change.
 
-The star takes the optical size of the compass emblem it replaces, so the icon does not
-change weight when the mark does. Each platform icon is rendered from the source at its own
-sizes rather than scaled down from one bitmap.
+The wordmark needs its own resource as well as the splash canvas: the splash is a fixed
+200x200 frame and the window wants a 300x190 wordmark, and neither can be cut out of the
+other.
 
 Rendering is done by a new script, `tools/build-elysium-assets.py`, so the binaries can be
 regenerated when the site artwork changes rather than being redrawn by hand. It uses Pillow
@@ -258,9 +278,12 @@ replacement path to the community.
 | `src/main/java/net/runelite/launcher/FatalErrorDialog.java` | Discord button removed |
 | `src/main/java/net/runelite/launcher/SplashScreen.java` | Background colour and the renamed splash resource |
 | `src/main/resources/net/runelite/launcher/elysium_128.png` | New: the star |
-| `src/main/resources/net/runelite/launcher/elysium_splash.png` | New: the wordmark |
+| `src/main/resources/net/runelite/launcher/elysium_logo.png` | New: the wordmark |
+| `src/main/resources/net/runelite/launcher/elysium_splash.png` | New: the wordmark on a splash canvas |
 | `src/main/resources/net/runelite/launcher/runelite_128.png` | Deleted |
 | `src/main/resources/net/runelite/launcher/runelite_splash.png` | Deleted |
+| `tools/elysium-artwork/elysium-logo.png` | New: the website wordmark, copied in as the source |
+| `tools/elysium-artwork/elysium-star.png` | New: the website app icon, copied in as the source |
 | `osx/elysium.icns` | Regenerated |
 | `native/src/win32/elysium.ico` | Regenerated |
 | `innosetup/elysium.ico` | Regenerated |
