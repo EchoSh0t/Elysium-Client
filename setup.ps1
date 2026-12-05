@@ -11,6 +11,9 @@ $errorColor = [System.Drawing.Color]::FromArgb(255, 90, 90)
 $successColor = [System.Drawing.Color]::FromArgb(144, 238, 144)
 $infoColor = [System.Drawing.Color]::FromArgb(255, 165, 0)  # Orange
 
+# The smallest image that every icon this tool writes can be made from
+$minImageSize = 128
+
 function Set-DarkControl($ctrl) {
     $ctrl.BackColor = $bgColor
     $ctrl.ForeColor = $fgColor
@@ -140,7 +143,7 @@ foreach ($field in $fields) {
 
 # Image section
 $imageLabel = New-Object System.Windows.Forms.Label
-$imageLabel.Text = "Image (≥512x512):"
+$imageLabel.Text = "Image (≥$($minImageSize)x$($minImageSize)):"
 $imageLabel.Size = New-Object System.Drawing.Size(180, 25)
 $imageLabel.Location = New-Object System.Drawing.Point($padding, $y)
 $imageLabel.TextAlign = 'MiddleRight'
@@ -201,7 +204,7 @@ $colorButton.Add_Click({
     if ($colorDialog.ShowDialog() -eq "OK") {
         $colorBox.BackColor = $colorDialog.Color
         $colorSelected = $true
-       
+        ValidateForm
     }
 })
 
@@ -212,6 +215,7 @@ $submitButton = New-Object System.Windows.Forms.Button
 $submitButton.Text = "Submit"
 $submitButton.Location = New-Object System.Drawing.Point(240, $y)
 $submitButton.Size = New-Object System.Drawing.Size(140, 40)
+$submitButton.Enabled = $false
 Set-DarkControl $submitButton
 $form.Controls.Add($submitButton)
 
@@ -285,7 +289,32 @@ function Save-IconFile($bitmap, $filePath) {
 }
 
 # Validation function to enable Submit button only if all fields valid
-
+function ValidateForm {
+    $missing = @()
+    foreach ($field in $fields) {
+        if ([string]::IsNullOrWhiteSpace($inputs[$field.Var].Text)) {
+            $missing += $field.Label
+        }
+    }
+    if (-not $colorSelected) {
+        $missing += "Colour scheme"
+    }
+    if (-not $imageValid) {
+        $missing += "Image"
+    }
+    if ($missing.Count -eq 0) {
+        $submitButton.Enabled = $true
+        $statusLabel.Text = "Ready to submit"
+        $statusLabel.ForeColor = $successColor
+        $errorLabel.Text = ""
+    } else {
+        $submitButton.Enabled = $false
+        $statusLabel.Text = "Fill out all fields to enable Submit"
+        $statusLabel.ForeColor = $infoColor
+        $errorLabel.Text = "Still needed: " + ($missing -join ", ")
+        $errorLabel.ForeColor = $errorColor
+    }
+}
 
 # Initialize validation on text change
 foreach ($tb in $inputs.Values) {
@@ -294,11 +323,11 @@ foreach ($tb in $inputs.Values) {
 
 # Image validation and loading
 $imageValid = $false
-$imagePath = "src/main/resources/net/runelite/launcher/runelite_splash.png"
+$imagePath = "src/main/resources/net/runelite/launcher/elysium_splash.png"
 if (Test-Path $imagePath) {
     try {
         $img = [System.Drawing.Image]::FromFile($imagePath)
-        if ($img.Width -ge 512 -and $img.Height -ge 512) {
+        if ($img.Width -ge $minImageSize -and $img.Height -ge $minImageSize) {
             $imagePreview.Image = $img
             $imageStatus.Text = "✅ Valid image: $($img.Width)x$($img.Height)"
             $imageStatus.ForeColor = $successColor
@@ -315,7 +344,7 @@ $imageButton.Add_Click({
         $imagePathBox.Text = $dialog.FileName
         try {
             $img = [System.Drawing.Image]::FromFile($dialog.FileName)
-            if ($img.Width -ge 512 -and $img.Height -ge 512) {
+            if ($img.Width -ge $minImageSize -and $img.Height -ge $minImageSize) {
                 $imagePreview.Image = $img
                 $imageStatus.Text = "✅ Valid image: $($img.Width)x$($img.Height)"
                 $imageStatus.ForeColor = $successColor
@@ -323,7 +352,7 @@ $imageButton.Add_Click({
                 $errorLabel.Text = ""
             } else {
                 $imageStatus.Text = ""
-                $errorLabel.Text = "❌ Image must be ≥512x512"
+                $errorLabel.Text = "❌ Image must be ≥$($minImageSize)x$($minImageSize)"
                 $imageValid = $false
                 $imagePreview.Image = $null
             }
@@ -332,6 +361,7 @@ $imageButton.Add_Click({
             $errorLabel.Text = "❌ Error loading image"
             $imageValid = $false
         }
+        ValidateForm
     }
 })
 
@@ -405,6 +435,7 @@ $submitButton.Add_Click({
 })
 
 
+ValidateForm
 $form.Topmost = $true
 $form.Add_Shown({ $form.Activate() })
 [void] $form.ShowDialog()
