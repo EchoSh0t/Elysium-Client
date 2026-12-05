@@ -112,9 +112,6 @@ public final class ElysiumHub
 		SwingUtilities.invokeLater(hub::show);
 	}
 
-	/**
-	 * Prints what the launcher is doing, for the command line.
-	 */
 	private static final class ConsoleProgress implements ElysiumClient.Progress
 	{
 		private String message = "";

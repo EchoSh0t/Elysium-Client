@@ -50,8 +50,8 @@ public final class ElysiumHubTheme
 	private static final int GLOW_ALPHA = 0x33;
 	private static final int BUTTON_HEIGHT = 40;
 
-	/** The corner arc, in the diameter form RoundRectangle2D asks for. */
-	private static final int BUTTON_CORNER = 6;
+	/** The corner radius, in pixels. */
+	private static final int BUTTON_CORNER_RADIUS = 6;
 
 	private ElysiumHubTheme()
 	{
@@ -106,9 +106,6 @@ public final class ElysiumHubTheme
 		return panel;
 	}
 
-	/**
-	 * The wordmark.
-	 */
 	public static JLabel wordmark(BufferedImage image, int width, int height)
 	{
 		JLabel label = new JLabel(new ImageIcon(
@@ -140,11 +137,12 @@ public final class ElysiumHubTheme
 				int width = getWidth();
 				int height = getHeight();
 				g2.setColor(new Color(ACCENT.getRed(), ACCENT.getGreen(), ACCENT.getBlue(), 0x55));
-				g2.fill(new RoundRectangle2D.Float(-2, -2, width + 4, height + 4, 10, 10));
+				g2.fill(new RoundRectangle2D.Float(-2, -2, width + 4, height + 4, 16, 16));
 				Color top = pressed ? ACCENT_DARK.brighter() : hovered ? ACCENT.brighter() : ACCENT;
 				Color bottom = pressed ? ACCENT_DARK.darker() : ACCENT_DARK;
 				g2.setPaint(new GradientPaint(0, 0, top, 0, height, bottom));
-				g2.fill(new RoundRectangle2D.Float(0, 0, width, height, BUTTON_CORNER, BUTTON_CORNER));
+				g2.fill(new RoundRectangle2D.Float(0, 0, width, height,
+					BUTTON_CORNER_RADIUS * 2, BUTTON_CORNER_RADIUS * 2));
 				g2.dispose();
 				super.paintComponent(g);
 			}
@@ -174,6 +172,7 @@ public final class ElysiumHubTheme
 			{
 				PaintButton source = (PaintButton) e.getSource();
 				source.hovered = false;
+				source.pressed = false;
 				source.repaint();
 			}
 
@@ -196,9 +195,6 @@ public final class ElysiumHubTheme
 		return button;
 	}
 
-	/**
-	 * The Register link.
-	 */
 	public static JButton linkButton(String text)
 	{
 		JButton button = new JButton("<html><u>" + text + "</u></html>");

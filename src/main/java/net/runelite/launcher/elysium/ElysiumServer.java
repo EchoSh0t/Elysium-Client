@@ -183,29 +183,27 @@ public final class ElysiumServer
 	static Map<String, String> parse(Reader reader) throws IOException
 	{
 		Map<String, String> config = new LinkedHashMap<>();
-		try (BufferedReader lines = new BufferedReader(reader))
+		BufferedReader lines = new BufferedReader(reader);
+		String line;
+		while ((line = lines.readLine()) != null)
 		{
-			String line;
-			while ((line = lines.readLine()) != null)
+			int split = line.indexOf('=');
+			if (split <= 0)
 			{
-				int split = line.indexOf('=');
-				if (split <= 0)
-				{
-					continue;
-				}
-				String key = line.substring(0, split);
-				String value = line.substring(split + 1);
-				if (PARAM_KEY.equals(key))
-				{
-					int numbered = value.indexOf('=');
-					if (numbered >= 0)
-					{
-						key = key + "=" + value.substring(0, numbered);
-						value = value.substring(numbered + 1);
-					}
-				}
-				config.put(key, value);
+				continue;
 			}
+			String key = line.substring(0, split);
+			String value = line.substring(split + 1);
+			if (PARAM_KEY.equals(key))
+			{
+				int numbered = value.indexOf('=');
+				if (numbered >= 0)
+				{
+					key = key + "=" + value.substring(0, numbered);
+					value = value.substring(numbered + 1);
+				}
+			}
+			config.put(key, value);
 		}
 		return config;
 	}
