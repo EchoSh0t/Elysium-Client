@@ -534,7 +534,7 @@ public class Launcher
 			SwingUtilities.invokeLater(() ->
 				new FatalErrorDialog("Your launcher is too old to start RuneLite. Please download and install a more " +
 					"recent one from " + LauncherProperties.getWebsite() + ".")
-					.addButton(LauncherProperties.getWebsite(), () -> LinkBrowser.browse(LauncherProperties.getDownloadLink()))
+					.addButton("Get a new launcher", () -> LinkBrowser.browse(LauncherProperties.getDownloadLink()))
 					.open());
 			return true;
 		}
@@ -544,7 +544,7 @@ public class Launcher
 				new FatalErrorDialog("Your Java installation is too old. " + LauncherProperties.getName() + " now requires Java " +
 					bootstrap.getRequiredJVMVersion() + " to run. You can get a platform specific version from " + LauncherProperties.getWebsite() + " ," +
 					" or install a newer version of Java.")
-					.addButton(LauncherProperties.getWebsite(), () -> LinkBrowser.browse(LauncherProperties.getDownloadLink()))
+					.addButton("Get a new launcher", () -> LinkBrowser.browse(LauncherProperties.getDownloadLink()))
 					.open());
 			return true;
 		}
