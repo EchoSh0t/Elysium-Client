@@ -216,7 +216,7 @@ launcher needs.
 | `elysium-logo.png` (1200x758) | `src/main/resources/net/runelite/launcher/elysium_logo.png` | 600x380, the wordmark at twice the size the window uses, so it stays sharp on a Retina screen |
 | `elysium-logo.png` | `src/main/resources/net/runelite/launcher/elysium_splash.png` | 200x200 transparent canvas, the wordmark scaled to 180 wide and centred |
 | `elysium-star.png` (512x512) | `src/main/resources/net/runelite/launcher/elysium_128.png` | 128x128 transparent canvas, the star scaled to 120 tall and centred |
-| `elysium-star.png` | `osx/elysium.icns` | 1024x1024, drawn as the artwork below |
+| `elysium-star.png` | `osx/elysium.icns` | Drawn as the artwork below, at every size the dock asks for |
 | `elysium-star.png` | `native/src/win32/elysium.ico` | The same artwork at 16, 32, 48, 64, 128 and 256 pixels |
 | `elysium-star.png` | `innosetup/elysium.ico` | The same artwork |
 | `elysium-star.png` | `appimage/elysium.png` | The same artwork at 128x128, which is the size the AppImage installs it at |
@@ -229,15 +229,21 @@ icon. The 237x256 copy is not used, because enlarging it would soften the mark.
 background, and the compass is drawn straight into the pixels, so it cannot be lifted out and
 replaced. The new icon is composed from the site's palette instead:
 
-- A 1024x1024 rounded square, the corner radius at 22% of the width, which is the shape macOS
-  has used since Big Sur. The corners outside it are transparent for the `.icns`.
+- A rounded square, the corner radius at 22% of the width, which is the shape macOS has used
+  since Big Sur. The corners outside it are transparent for the `.icns`.
 - A vertical gradient from `#0f1528` to `#05070f` behind the mark.
 - A soft radial glow in `#74a2f2` behind the star, so the mark sits in light the way the old
   compass did.
 - The star at 52% of the width, centred.
 
+**The small sizes are drawn their own way.** An icon a couple of pixels across has to say what it
+is in those few pixels, so at 64 pixels and below the glow is dropped, because at that size it is
+only mush, and the star is drawn at 70% of the width instead of 52%. At 32 pixels and below the
+outer points of the star would fall below a pixel, so the alpha of the star is lifted to keep
+them solid. Above 64 pixels the icon is exactly the artwork described above.
+
 The Windows and Linux icons are the same artwork, so the mark and its weight are identical on
-every platform.
+every platform, apart from the small sizes every platform draws the same way.
 
 The splash background moves from `#1e1e1e` to the site's `#05070f`, so the wordmark sits on
 the same colour as the hub window. The splash is undecorated and its layout is absolute, so

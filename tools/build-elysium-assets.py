@@ -56,8 +56,7 @@ SMALL_STAR_FRACTION = 0.70
 # pixel and it turns into a blob, so the alpha of the star is lifted to
 # keep the points solid.
 SOLID_STAR_SIZE = 32
-SOLID_STAR_THRESHOLD = 90
-SOLID_STAR_GAIN = 6
+SOLID_STAR_GAIN = 3
 
 LOGO_SIZE = (600, 380)
 SPLASH_SIZE = (200, 200)
@@ -119,8 +118,7 @@ def glow(size, colour, strength):
 
 def solid_star(star):
     """Lifts the faint edges of the star so that its points stay solid."""
-    alpha = star.getchannel("A").point(
-        lambda v: 255 if v >= SOLID_STAR_THRESHOLD else min(255, int(v * SOLID_STAR_GAIN)))
+    alpha = star.getchannel("A").point(lambda v: min(255, int(v * SOLID_STAR_GAIN)))
     star.putalpha(alpha)
     return star
 
@@ -198,8 +196,11 @@ def check(path, size):
 
 def check_icon(path, sizes):
     """Checks that a Windows icon really holds every size it should."""
-    with Image.open(path) as image:
-        found = set(image.info.get("sizes", []))
+    try:
+        with Image.open(path) as image:
+            found = set(image.info.get("sizes", []))
+    except (OSError, ValueError) as e:
+        raise SystemExit("%s is not an icon file: %s" % (path, e))
     missing = [size for size in sizes if (size, size) not in found]
     if missing:
         raise SystemExit("%s is missing the sizes %s" % (path, ", ".join(str(s) for s in missing)))
