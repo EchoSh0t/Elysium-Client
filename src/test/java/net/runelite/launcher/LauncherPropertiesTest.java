@@ -4,6 +4,9 @@
  */
 package net.runelite.launcher;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -34,5 +37,17 @@ public class LauncherPropertiesTest
 	public void testWebsiteIsTheLiveSite()
 	{
 		Assert.assertEquals("elysiumrs.com", LauncherProperties.getWebsite());
+	}
+
+	@Test
+	public void testThereIsNoDiscordInvite() throws IOException
+	{
+		Properties properties = new Properties();
+		try (InputStream in = LauncherProperties.class.getResourceAsStream("launcher.properties"))
+		{
+			properties.load(in);
+		}
+		Assert.assertNull("The launcher still holds a Discord invite",
+			properties.getProperty("runelite.discord.invite"));
 	}
 }

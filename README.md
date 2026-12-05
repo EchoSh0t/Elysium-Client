@@ -1,7 +1,7 @@
 # Elysium
 
-The launcher for [Elysium](https://elysiumrs.com), an Old School RuneScape private
-server.
+The launcher for [Elysium](https://elysiumrs.com), an Old School RuneScape
+private server.
 
 It is a small desktop app: press Play, and the game starts. Under the hood it
 finds the server, downloads the pinned RuneLite client, patches that client for
