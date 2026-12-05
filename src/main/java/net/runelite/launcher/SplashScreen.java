@@ -73,7 +73,9 @@ public class SplashScreen extends JFrame implements ActionListener
 		BRAND_ORANGE = Color.decode(LauncherProperties.getRuneColorScheme());
 		setTitle(LauncherProperties.getName() + " Launcher");
 
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		// The splash is now on screen at the start of every launch, so closing it
+		// must not take the launcher down with it.
+		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		setUndecorated(true);
 		try (var in = SplashScreen.class.getResourceAsStream(LauncherProperties.getRuneLite128()))
 		{

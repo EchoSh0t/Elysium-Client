@@ -5,6 +5,7 @@
 package net.runelite.launcher.elysium;
 
 import java.awt.BorderLayout;
+import java.awt.GraphicsEnvironment;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -112,7 +113,10 @@ public final class ElysiumHub
 			System.exit(hub.play(new ConsoleProgress()));
 		}
 
-		SplashScreen.init();
+		if (!GraphicsEnvironment.isHeadless())
+		{
+			SplashScreen.init();
+		}
 		SwingUtilities.invokeLater(hub::show);
 	}
 
@@ -151,14 +155,14 @@ public final class ElysiumHub
 		frame.setResizable(false);
 		frame.pack();
 		frame.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+		frame.setLocationRelativeTo(null);
 
-		// The wordmark splash comes first, and the window opens once it has been
-		// seen, so the two never sit on top of each other.
+		// The wordmark splash comes first. The splash is disposed on the event
+		// thread ahead of the window, so the two never sit on top of each other.
 		Timer splash = new Timer(SPLASH_MILLIS, e ->
 		{
 			SplashScreen.stop();
-			frame.setVisible(true);
-			frame.setLocationRelativeTo(null);
+			SwingUtilities.invokeLater(() -> frame.setVisible(true));
 		});
 		splash.setRepeats(false);
 		splash.start();
