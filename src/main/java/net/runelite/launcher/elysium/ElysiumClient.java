@@ -1,6 +1,26 @@
 /*
  * Copyright (c) 2026, Elysium
  * All rights reserved.
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions are met:
+ *
+ * 1. Redistributions of source code must retain the above copyright notice, this
+ *    list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright notice,
+ *    this list of conditions and the following disclaimer in the documentation
+ *    and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+ * DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ * ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+ * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 package net.runelite.launcher.elysium;
 
@@ -36,6 +56,46 @@ public final class ElysiumClient
 		 */
 		default void fraction(int done, int total)
 		{
+		}
+	}
+
+	/**
+	 * Counts the artifacts of a download and reports how far along it is.
+	 *
+	 * <p>The count lives here rather than in the download loop, so that it can
+	 * be tested without a network or a disk.
+	 */
+	public static final class DownloadProgress implements Progress
+	{
+		private final Progress progress;
+		private final int total;
+		private int done;
+
+		public DownloadProgress(Progress progress, int total)
+		{
+			this.progress = progress;
+			this.total = total;
+		}
+
+		@Override
+		public void status(String message)
+		{
+			progress.status(message);
+		}
+
+		@Override
+		public void fraction(int done, int total)
+		{
+			progress.fraction(done, total);
+		}
+
+		/**
+		 * Records one artifact that has been fetched.
+		 */
+		public void artifact()
+		{
+			done++;
+			progress.fraction(done, total);
 		}
 	}
 
@@ -101,7 +161,7 @@ public final class ElysiumClient
 
 		List<Artifact> selected = store.forPlatform(platform);
 		progress.status(ElysiumMessages.DOWNLOADING);
-		int done = 0;
+		DownloadProgress download = new DownloadProgress(progress, selected.size());
 		for (Artifact artifact : selected)
 		{
 			Path file = store.materialize(artifact, cacheDir);
@@ -120,7 +180,7 @@ public final class ElysiumClient
 					dependencies.add(file);
 					break;
 			}
-			progress.fraction(++done, selected.size());
+			download.artifact();
 		}
 
 		if (clientJar == null || injectedJar == null || apiJar == null)
