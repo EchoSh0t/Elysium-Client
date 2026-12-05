@@ -395,14 +395,20 @@ $submitButton.Add_Click({
     $outputs = @(
         @{ Path = "appimage/elysium.png"; Size = 128; Format = "Png" },
         @{ Path = "innosetup/elysium_small.bmp"; Size = 55; Format = "Bmp" },
-        @{ Path = "innosetup/elysium.ico"; Size = 128; Format = "Ico" },
-        @{ Path = "native/src/win32/elysium.ico"; Size = 128; Format = "Ico" }
+        @{ Path = "innosetup/elysium.ico"; Format = "Ico" },
+        @{ Path = "native/src/win32/elysium.ico"; Format = "Ico" }
     )
 
     foreach ($out in $outputs) {
         $dir = Split-Path $out.Path
         if (-not (Test-Path $dir)) {
             New-Item -ItemType Directory -Path $dir -Force | Out-Null
+        }
+        if ($out.Format -eq "Ico") {
+            # The icon holds every size the shell asks for, so it is drawn from
+            # the base image rather than from a copy that was already scaled.
+            Save-IconFile $baseImage $out.Path
+            continue
         }
         $resized = Resize-Image $baseImage $out.Size $out.Size
         switch ($out.Format) {
@@ -411,9 +417,6 @@ $submitButton.Add_Click({
             }
             "Bmp" {
                 $resized.Save($out.Path, [System.Drawing.Imaging.ImageFormat]::Bmp)
-            }
-            "Ico" {
-                Save-IconFile $resized $out.Path
             }
         }
         $resized.Dispose()
