@@ -329,7 +329,7 @@ public class Launcher
 			if (!REPO_DIR.exists() && !REPO_DIR.mkdirs())
 			{
 				log.error("unable to create directory {}", REPO_DIR);
-				SwingUtilities.invokeLater(() -> new FatalErrorDialog("Unable to create RuneLite directory " + REPO_DIR.getAbsolutePath() + ". Check your filesystem permissions are correct.").open());
+				SwingUtilities.invokeLater(() -> new FatalErrorDialog("Unable to create the directory for the launcher. Check your filesystem permissions are correct.").open());
 				return;
 			}
 
@@ -468,7 +468,7 @@ public class Launcher
 			if (!postInstall)
 			{
 				SwingUtilities.invokeLater(() ->
-					new FatalErrorDialog("RuneLite has encountered an unexpected error during startup.")
+					new FatalErrorDialog(LauncherProperties.getName() + " has encountered an unexpected error during startup.")
 						.open());
 			}
 		}
@@ -542,8 +542,7 @@ public class Launcher
 		{
 			SwingUtilities.invokeLater(() ->
 				new FatalErrorDialog("Your Java installation is too old. " + LauncherProperties.getName() + " now requires Java " +
-					bootstrap.getRequiredJVMVersion() + " to run. You can get a platform specific version with the button " +
-					"below, or install a newer version of Java.")
+					bootstrap.getRequiredJVMVersion() + " to run. Please install a newer version of Java.")
 					.addButton("Get a new launcher", () -> LinkBrowser.browse(LauncherProperties.getDownloadLink()))
 					.open());
 			return true;
