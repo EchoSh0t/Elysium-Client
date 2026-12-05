@@ -4,99 +4,112 @@
  */
 package net.runelite.launcher.elysium;
 
-import com.google.gson.Gson;
 import java.awt.BorderLayout;
-import java.awt.Dimension;
-import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.io.Reader;
-import java.io.Writer;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
+import javax.swing.JProgressBar;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.WindowConstants;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
+import net.runelite.launcher.LauncherProperties;
+import net.runelite.launcher.LinkBrowser;
 
 /**
  * The Elysium launcher.
  *
- * <p>It has two modes. The window is what a player sees: a server field and a play
- * button. {@code --play} skips the window and starts the client straight away, which
- * is what the packaging and the smoke test use.
+ * <p>It has two modes. The window is what a player sees: the wordmark, a play
+ * button and a progress bar. {@code --play} skips the window and starts the
+ * client straight away, which is what the packaging and the smoke test use.
+ *
+ * <p>The server is compiled into the build. There is no way to point the
+ * launcher somewhere else.
  */
+@Slf4j
 public final class ElysiumHub
 {
-	private static final String SETTINGS_FILE = "elysium.json";
-	private static final String DEFAULT_SERVER = "https://play.elysiumrs.com";
-	private static final Logger logger = LoggerFactory.getLogger(ElysiumHub.class);
+	private static final String WINDOW_TITLE = "Elysium";
+	private static final int WINDOW_WIDTH = 520;
+	private static final int WINDOW_HEIGHT = 420;
+	private static final int LOGO_WIDTH = 300;
+	private static final int LOGO_HEIGHT = 190;
 
 	private final Path workDir;
-	private final Path settingsFile;
 
-	private JTextField serverField;
-	private JTextArea statusArea;
 	private JButton playButton;
+	private JProgressBar progressBar;
+	private JLabel statusLabel;
 
-	private ElysiumHub(Path workDir)
+	ElysiumHub(Path workDir)
 	{
 		this.workDir = workDir;
-		this.settingsFile = workDir.resolve(SETTINGS_FILE);
+	}
+
+	/**
+	 * What the command line asked for.
+	 */
+	static final class Options
+	{
+		final boolean play;
+		final boolean help;
+
+		Options(boolean play, boolean help)
+		{
+			this.play = play;
+			this.help = help;
+		}
+	}
+
+	/**
+	 * Reads the command line. An argument that is not a known flag is ignored,
+	 * so a server address cannot be given at runtime.
+	 */
+	static Options parseArgs(String[] args)
+	{
+		boolean play = false;
+		boolean help = false;
+		for (String arg : args)
+		{
+			if ("--play".equals(arg))
+			{
+				play = true;
+			}
+			else if ("--help".equals(arg) || "-h".equals(arg))
+			{
+				help = true;
+			}
+		}
+		return new Options(play, help);
 	}
 
 	public static void main(String[] args)
 	{
-		String server = null;
-		boolean play = false;
+		Options options = parseArgs(args);
 
-		for (int i = 0; i < args.length; i++)
+		if (options.help)
 		{
-			switch (args[i])
-			{
-				case "--play":
-					play = true;
-					break;
-				case "--server":
-					if (i + 1 < args.length)
-					{
-						server = args[++i];
-					}
-					break;
-				case "--help":
-					System.out.println("Usage: Elysium [--play] [--server <url>]");
-					return;
-				default:
-					if (server == null && args[i].startsWith("http"))
-					{
-						server = args[i];
-					}
-					break;
-			}
+			System.out.println("Usage: Elysium [--play]");
+			return;
 		}
 
 		Path workDir = ElysiumClient.defaultWorkDir();
 		ElysiumHub hub = new ElysiumHub(workDir);
 
-		if (play)
+		if (options.play)
 		{
-			String target = server != null ? server : hub.readSettings().server;
-			System.exit(hub.play(target, message -> System.out.println(message)));
+			System.exit(hub.play(message -> System.out.println(message)));
 		}
 
-		SwingUtilities.invokeLater(() -> hub.show());
+		SwingUtilities.invokeLater(hub::show);
 	}
 
 	private void show()
@@ -109,76 +122,99 @@ public final class ElysiumHub
 		{
 		}
 
-		JFrame frame = new JFrame("Elysium");
+		JFrame frame = new JFrame(WINDOW_TITLE);
 		frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+		frame.setIconImage(ElysiumHubTheme.load(LauncherProperties.getRuneLite128()));
 		frame.setContentPane(buildContent());
-		frame.setMinimumSize(new Dimension(560, 320));
+		frame.setResizable(false);
 		frame.pack();
+		frame.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
 		frame.setLocationRelativeTo(null);
 		frame.setVisible(true);
 	}
 
 	private JPanel buildContent()
 	{
-		JPanel root = new JPanel(new BorderLayout(12, 12));
-		root.setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
+		JPanel root = ElysiumHubTheme.background();
+		root.setLayout(new BorderLayout());
+		root.setBorder(BorderFactory.createEmptyBorder(24, 28, 24, 28));
 
-		JPanel top = new JPanel(new GridBagLayout());
+		JPanel centre = new JPanel(new GridBagLayout());
+		centre.setOpaque(false);
+
 		GridBagConstraints c = new GridBagConstraints();
-		c.insets = new Insets(4, 4, 4, 4);
 		c.gridx = 0;
-		c.gridy = 0;
-		c.anchor = GridBagConstraints.WEST;
-		top.add(new JLabel("Server:"), c);
-		c.gridx = 1;
-		c.fill = GridBagConstraints.HORIZONTAL;
 		c.weightx = 1;
-		serverField = new JTextField(readSettings().server, 32);
-		top.add(serverField, c);
+		c.fill = GridBagConstraints.HORIZONTAL;
 
-		JPanel buttons = new JPanel();
-		buttons.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
-		playButton = new JButton("Play");
+		BufferedImage logo = ElysiumHubTheme.load(LauncherProperties.getLogo());
+		c.gridy = 0;
+		centre.add(ElysiumHubTheme.wordmark(logo, LOGO_WIDTH, LOGO_HEIGHT), c);
+
+		playButton = ElysiumHubTheme.playButton("Play");
 		playButton.addActionListener(e -> onPlay());
-		buttons.add(playButton);
+		c.gridy = 1;
+		c.insets = new Insets(18, 0, 0, 0);
+		centre.add(playButton, c);
 
-		JPanel header = new JPanel(new BorderLayout());
-		header.add(top, BorderLayout.CENTER);
-		header.add(buttons, BorderLayout.SOUTH);
+		c.gridy = 2;
+		c.insets = new Insets(10, 0, 0, 0);
+		centre.add(buildRegisterRow(), c);
 
-		JLabel heading = new JLabel("Elysium");
-		heading.setFont(heading.getFont().deriveFont(Font.BOLD, 22f));
+		progressBar = ElysiumHubTheme.progressBar();
+		c.gridy = 3;
+		c.insets = new Insets(22, 0, 0, 0);
+		centre.add(progressBar, c);
 
-		statusArea = new JTextArea();
-		statusArea.setEditable(false);
-		statusArea.setLineWrap(true);
-		statusArea.setWrapStyleWord(true);
+		statusLabel = new JLabel(ElysiumMessages.READY);
+		statusLabel.setForeground(ElysiumHubTheme.TEXT_DIM);
+		statusLabel.setHorizontalAlignment(JLabel.LEFT);
+		c.gridy = 4;
+		c.insets = new Insets(8, 0, 0, 0);
+		centre.add(statusLabel, c);
 
-		root.add(heading, BorderLayout.NORTH);
-		root.add(header, BorderLayout.CENTER);
-		root.add(new JScrollPane(statusArea), BorderLayout.SOUTH);
+		root.add(centre, BorderLayout.CENTER);
 		return root;
+	}
+
+	private JPanel buildRegisterRow()
+	{
+		JPanel row = new JPanel(new GridBagLayout());
+		row.setOpaque(false);
+
+		JLabel prompt = new JLabel("Need an account?");
+		prompt.setForeground(ElysiumHubTheme.TEXT_DIM);
+
+		JButton register = ElysiumHubTheme.linkButton("Register");
+		register.addActionListener(e -> LinkBrowser.browse(LauncherProperties.getRegisterLink()));
+
+		GridBagConstraints c = new GridBagConstraints();
+		c.gridx = 0;
+		c.weightx = 1;
+		c.anchor = GridBagConstraints.LINE_END;
+		row.add(prompt, c);
+		c.gridx = 1;
+		c.weightx = 0;
+		c.insets = new Insets(0, 6, 0, 0);
+		row.add(register, c);
+		return row;
 	}
 
 	private void onPlay()
 	{
-		String entered = serverField.getText().trim();
-		final String server = entered.isEmpty() ? DEFAULT_SERVER : entered;
 		playButton.setEnabled(false);
-		statusArea.setText("");
+		statusLabel.setText(ElysiumMessages.CONNECTING);
+		progressBar.setIndeterminate(true);
 
 		Thread worker = new Thread(() ->
 		{
-			int exit = play(server, message ->
-			{
-				SwingUtilities.invokeLater(() -> statusArea.append(message + "\n"));
-			});
+			int exit = play(new WindowProgress());
 			SwingUtilities.invokeLater(() ->
 			{
 				playButton.setEnabled(true);
-				if (exit != 0)
+				if (exit != 0 && ElysiumMessages.RUNNING.equals(statusLabel.getText()))
 				{
-					statusArea.append("The client stopped with exit code " + exit + ".\n");
+					statusLabel.setText(ElysiumMessages.CLOSED);
 				}
 			});
 		}, "elysium-play");
@@ -186,18 +222,18 @@ public final class ElysiumHub
 		worker.start();
 	}
 
-	private int play(String serverUrl, ElysiumClient.Progress progress)
+	private int play(ElysiumClient.Progress progress)
 	{
 		progress.status(ElysiumMessages.CONNECTING);
 
 		ElysiumServer server;
 		try
 		{
-			server = ElysiumServer.discover(serverUrl);
+			server = ElysiumServer.discover(LauncherProperties.getServer());
 		}
 		catch (IOException e)
 		{
-			logger.warn("Could not reach the Elysium server", e);
+			log.warn("Could not reach the Elysium server", e);
 			progress.status(ElysiumMessages.FAILED_SERVER);
 			return 1;
 		}
@@ -206,61 +242,53 @@ public final class ElysiumHub
 
 		try
 		{
-			writeSettings(server.getBaseUrl());
-
 			ElysiumClient client = new ElysiumClient(workDir);
 			ElysiumClient.Launch launch = client.prepare(server, progress);
 			Process process = client.launch(launch, progress);
+			progress.status(ElysiumMessages.RUNNING);
 			return ElysiumClient.waitFor(process);
 		}
 		catch (IOException e)
 		{
-			logger.warn("Could not start the Elysium client", e);
+			log.warn("Could not start the Elysium client", e);
 			progress.status(ElysiumMessages.FAILED_CLIENT);
 			return 1;
 		}
 	}
 
-	private Settings readSettings()
+	/**
+	 * Feeds the launcher's progress into the window.
+	 */
+	private final class WindowProgress implements ElysiumClient.Progress
 	{
-		Settings settings = new Settings();
-		settings.server = DEFAULT_SERVER;
-		if (Files.isRegularFile(settingsFile))
+		@Override
+		public void status(String message)
 		{
-			try (Reader reader = Files.newBufferedReader(settingsFile, StandardCharsets.UTF_8))
+			SwingUtilities.invokeLater(() ->
 			{
-				Settings loaded = new Gson().fromJson(reader, Settings.class);
-				if (loaded != null && loaded.server != null && !loaded.server.isEmpty())
+				statusLabel.setText(message);
+				if (ElysiumMessages.RUNNING.equals(message))
 				{
-					settings.server = loaded.server;
+					progressBar.setIndeterminate(false);
+					progressBar.setMaximum(1);
+					progressBar.setValue(1);
 				}
-			}
-			catch (Exception ignored)
-			{
-			}
+				else
+				{
+					progressBar.setIndeterminate(true);
+				}
+			});
 		}
-		return settings;
-	}
 
-	private void writeSettings(String server)
-	{
-		try
+		@Override
+		public void fraction(int done, int total)
 		{
-			Files.createDirectories(settingsFile.getParent());
-			Settings settings = new Settings();
-			settings.server = server;
-			try (Writer writer = Files.newBufferedWriter(settingsFile, StandardCharsets.UTF_8))
+			SwingUtilities.invokeLater(() ->
 			{
-				new Gson().toJson(settings, writer);
-			}
+				progressBar.setIndeterminate(false);
+				progressBar.setMaximum(total);
+				progressBar.setValue(done);
+			});
 		}
-		catch (IOException ignored)
-		{
-		}
-	}
-
-	private static final class Settings
-	{
-		private String server;
 	}
 }
