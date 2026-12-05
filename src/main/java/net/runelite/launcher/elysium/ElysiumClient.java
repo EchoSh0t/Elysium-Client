@@ -160,8 +160,8 @@ public final class ElysiumClient
 		List<Path> dependencies = new ArrayList<>();
 
 		List<Artifact> selected = store.forPlatform(platform);
-		progress.status(ElysiumMessages.DOWNLOADING);
 		DownloadProgress download = new DownloadProgress(progress, selected.size());
+		download.status(ElysiumMessages.DOWNLOADING);
 		for (Artifact artifact : selected)
 		{
 			Path file = store.materialize(artifact, cacheDir);
