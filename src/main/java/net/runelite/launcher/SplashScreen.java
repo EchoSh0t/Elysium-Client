@@ -51,7 +51,7 @@ import lombok.var;
 public class SplashScreen extends JFrame implements ActionListener
 {
 	private static Color BRAND_ORANGE = Color.ORANGE;
-	private static final Color DARKER_GRAY_COLOR = new Color(30, 30, 30);
+	private static final Color DARKER_GRAY_COLOR = new Color(5, 7, 15);
 
 	private static final int WIDTH = 200;
 	private static final int PAD = 10;
@@ -70,7 +70,6 @@ public class SplashScreen extends JFrame implements ActionListener
 
 	private SplashScreen() throws IOException
 	{
-		System.out.println(LauncherProperties.getRuneColorScheme());
 		BRAND_ORANGE = Color.decode(LauncherProperties.getRuneColorScheme());
 		setTitle(LauncherProperties.getName() + " Launcher");
 

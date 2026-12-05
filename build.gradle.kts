@@ -82,8 +82,9 @@ tasks {
                 "user" to System.getProperty("user.home"),
                 "lowerName" to project.extra["lowerName"] as String,
                 "runelite_net" to project.extra["website"] as String,
-                "runelite_128" to "runelite_128.png",
-                "runelite_splash" to "runelite_splash.png"
+                "runelite_128" to "elysium_128.png",
+                "runelite_splash" to "elysium_splash.png",
+                "runelite_logo" to "elysium_logo.png"
             )
             expand(
                 "project" to project,
