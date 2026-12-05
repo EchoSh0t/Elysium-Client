@@ -142,6 +142,7 @@ palette and the factories for the background, the buttons and the bar.
 
 ### 5.2 Behaviour
 
+- The launcher opens on the wordmark splash, and the window opens once it has been seen.
 - The window opens with the status line reading `Ready` and the bar empty.
 - Play disables itself for the duration of the launch and is re-enabled when the client
   exits.
@@ -304,7 +305,7 @@ Each step is verifiable on its own and is committed on its own.
 | 1. Configuration | The server property, the fixed domain, the new link properties | The built jar's `launcher.properties` holds `runelite.server=https://play.elysiumrs.com` and `runelite.website=elysiumrs.com` |
 | 2. Artwork | The script and the regenerated icons and splash | Each rendered file opens and shows the star or the wordmark; the `.icns` still builds an `.app` |
 | 3. The window | The new hub, the theme class, the progress plumbing | The window opens with the wordmark, Play, Register and a bar; Play runs the bar through every step and starts the client |
-| 4. The links | The Discord key, its accessor and the button that reads it, all removed together | The crash dialog shows the download and troubleshooting buttons and no Discord button, and the built jar's `launcher.properties` holds no `runelite.discord.invite` |
+| 4. The links | The Discord key, its accessor and the button that reads it, all removed together | The crash dialog shows the troubleshooting button and no Discord button, and the built jar's `launcher.properties` holds no `runelite.discord.invite` |
 | 5. Packaging | A rebuilt, signed and notarised macOS `.dmg` | `spctl` accepts the artifact and the staple validates |
 
 ## 11. Out of scope
@@ -341,7 +342,7 @@ The work is done when:
 - Pressing Register opens `https://elysiumrs.com/register` in the browser.
 - The hub's status messages name no URL and no file name; the only place the server address
   appears is the compiled-in `runelite.server` property.
-- The crash dialog offers a download link that resolves to the jar and a troubleshooting link
-  that resolves to the site's play guide, and offers no Discord button.
+- The crash dialog offers a troubleshooting link that resolves to the site's play guide, and
+  offers no Discord button.
 - The macOS `.dmg` passes `spctl -a -t open --context context:primary-signature` with
   `source=Notarized Developer ID`, the staple validates, and the dock shows the star.

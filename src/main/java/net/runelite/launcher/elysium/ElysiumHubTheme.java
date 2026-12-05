@@ -39,7 +39,6 @@ import javax.swing.JProgressBar;
 public final class ElysiumHubTheme
 {
 	public static final Color BACKGROUND = new Color(0x05, 0x07, 0x0f);
-	public static final Color PANEL = new Color(0x0a, 0x0f, 0x1e);
 	public static final Color TRACK = new Color(0x15, 0x1d, 0x36);
 	public static final Color ACCENT = new Color(0x74, 0xa2, 0xf2);
 	public static final Color ACCENT_DARK = new Color(0x3a, 0x55, 0x94);
@@ -153,7 +152,7 @@ public final class ElysiumHubTheme
 		button.setBorderPainted(false);
 		button.setOpaque(false);
 		button.setFocusPainted(false);
-		button.setForeground(Color.WHITE);
+		button.setForeground(TEXT);
 		button.setFont(button.getFont().deriveFont(Font.BOLD, 13f));
 		button.setPreferredSize(new Dimension(0, BUTTON_HEIGHT));
 		button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));

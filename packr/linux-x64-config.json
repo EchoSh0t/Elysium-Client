@@ -1,6 +1,6 @@
 {
   "classPath": [
-    "RuneLite.jar"
+    "Elysium.jar"
   ],
   "mainClass": "net.runelite.launcher.elysium.ElysiumHub",
   "vmArgs": [

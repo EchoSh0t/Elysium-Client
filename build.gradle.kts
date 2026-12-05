@@ -83,12 +83,13 @@ tasks {
         inputs.property("colorScheme", project.extra["colorScheme"] as String)
         inputs.property("finalName", project.extra["finalName"] as String)
         inputs.property("version", project.version.toString())
-        inputs.property("user", System.getProperty("user.home"))
 
         // Match both .properties and .xml files
         filesMatching(listOf("**/*.properties", "**/*.xml")) {
             val props = arrayOf(
-                "user" to System.getProperty("user.home"),
+                // Logback reads the home directory at runtime, so the log lands in
+                // the home of whoever runs the launcher, not the one it was built on.
+                "user" to "\${user.home}",
                 "lowerName" to project.extra["lowerName"] as String,
                 "runelite_net" to project.extra["website"] as String,
                 "runelite_128" to "elysium_128.png",

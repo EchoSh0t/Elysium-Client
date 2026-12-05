@@ -374,12 +374,10 @@ $submitButton.Add_Click({
     }
 
     $outputs = @(
-        @{ Path = "appimage/runelite.png"; Size = 128; Format = "Png" },
-        @{ Path = "src/resources/main/net/runelite/launcher/runelite_128.png"; Size = 128; Format = "Png" },
-        @{ Path = "src/resources/main/net/runelite/launcher/runelite_splash.png"; Size = 200; Format = "Png" },
-        @{ Path = "innosetup/runelite_small.bmp"; Size = 55; Format = "Bmp" },
-        @{ Path = "innosetup/runelite.ico"; Size = 128; Format = "Ico" },
-        @{ Path = "native/src/win32/runelite.ico"; Size = 128; Format = "Ico" }
+        @{ Path = "appimage/elysium.png"; Size = 128; Format = "Png" },
+        @{ Path = "innosetup/elysium_small.bmp"; Size = 55; Format = "Bmp" },
+        @{ Path = "innosetup/elysium.ico"; Size = 128; Format = "Ico" },
+        @{ Path = "native/src/win32/elysium.ico"; Size = 128; Format = "Ico" }
     )
 
     foreach ($out in $outputs) {

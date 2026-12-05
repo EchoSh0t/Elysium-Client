@@ -18,11 +18,13 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 import javax.swing.UIManager;
 import javax.swing.WindowConstants;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.launcher.LauncherProperties;
 import net.runelite.launcher.LinkBrowser;
+import net.runelite.launcher.SplashScreen;
 
 /**
  * The Elysium launcher.
@@ -42,6 +44,7 @@ public final class ElysiumHub
 	private static final int WINDOW_HEIGHT = 420;
 	private static final int LOGO_WIDTH = 300;
 	private static final int LOGO_HEIGHT = 190;
+	private static final int SPLASH_MILLIS = 1200;
 
 	private final Path workDir;
 
@@ -109,6 +112,7 @@ public final class ElysiumHub
 			System.exit(hub.play(new ConsoleProgress()));
 		}
 
+		SplashScreen.init();
 		SwingUtilities.invokeLater(hub::show);
 	}
 
@@ -147,8 +151,17 @@ public final class ElysiumHub
 		frame.setResizable(false);
 		frame.pack();
 		frame.setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
-		frame.setLocationRelativeTo(null);
-		frame.setVisible(true);
+
+		// The wordmark splash comes first, and the window opens once it has been
+		// seen, so the two never sit on top of each other.
+		Timer splash = new Timer(SPLASH_MILLIS, e ->
+		{
+			SplashScreen.stop();
+			frame.setVisible(true);
+			frame.setLocationRelativeTo(null);
+		});
+		splash.setRepeats(false);
+		splash.start();
 	}
 
 	private JPanel buildContent()
@@ -289,6 +302,12 @@ public final class ElysiumHub
 					progressBar.setIndeterminate(false);
 					progressBar.setMaximum(1);
 					progressBar.setValue(1);
+				}
+				else if (ElysiumMessages.FAILED_SERVER.equals(message) || ElysiumMessages.FAILED_CLIENT.equals(message))
+				{
+					progressBar.setIndeterminate(false);
+					progressBar.setMaximum(1);
+					progressBar.setValue(0);
 				}
 				else
 				{

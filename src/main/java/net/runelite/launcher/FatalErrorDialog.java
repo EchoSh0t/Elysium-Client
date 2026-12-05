@@ -226,7 +226,7 @@ public class FatalErrorDialog extends JDialog
 
 			if (err instanceof VerificationException)
 			{
-				new FatalErrorDialog(formatExceptionMessage("RuneLite was unable to verify the security of its connection to the internet while " +
+				new FatalErrorDialog(formatExceptionMessage(LauncherProperties.getName() + " was unable to verify the security of its connection to the internet while " +
 					action + ". You may have a misbehaving antivirus, internet service provider, a proxy, or an incomplete" +
 					" java installation.", err))
 					.open();
@@ -235,7 +235,7 @@ public class FatalErrorDialog extends JDialog
 
 			if (err instanceof SocketException) // includes ConnectException
 			{
-				String message = "RuneLite is unable to connect to a required server while " + action + ".";
+				String message = LauncherProperties.getName() + " is unable to connect to a required server while " + action + ".";
 
 				// hardcoded error message from PlainSocketImpl.c for WSAEADDRNOTAVAIL
 				if (err.getMessage() != null && err.getMessage().equals("connect: Address is invalid on local machine, or port is not valid on remote machine"))
@@ -286,7 +286,7 @@ public class FatalErrorDialog extends JDialog
 					return;
 				}
 
-				new FatalErrorDialog(formatExceptionMessage("RuneLite was unable to verify the certificate of a required server while " + action + ". " +
+				new FatalErrorDialog(formatExceptionMessage(LauncherProperties.getName() + " was unable to verify the certificate of a required server while " + action + ". " +
 					"This can be caused by a firewall, antivirus, malware, misbehaving internet service provider, or a proxy.", err))
 					.open();
 				return;
@@ -294,14 +294,14 @@ public class FatalErrorDialog extends JDialog
 
 			if (err instanceof SSLException)
 			{
-				new FatalErrorDialog(formatExceptionMessage("RuneLite was unable to establish a SSL/TLS connection with a required server while " + action + ". " +
+				new FatalErrorDialog(formatExceptionMessage(LauncherProperties.getName() + " was unable to establish a SSL/TLS connection with a required server while " + action + ". " +
 					"This can be caused by a firewall, antivirus, malware, misbehaving internet service provider, or a proxy.", err))
 					.open();
 				return;
 			}
 		}
 
-		new FatalErrorDialog(formatExceptionMessage("RuneLite encountered a fatal error while " + action + ".", error)).open();
+		new FatalErrorDialog(formatExceptionMessage(LauncherProperties.getName() + " encountered a fatal error while " + action + ".", error)).open();
 	}
 
 	private static String formatExceptionMessage(String message, Throwable err)
