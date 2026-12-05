@@ -76,6 +76,15 @@ tasks.withType<AbstractArchiveTask>().configureEach {
 
 tasks {
     processResources {
+        // The resources are expanded, so a changed value has to re-run this task.
+        inputs.property("server", project.extra["server"] as String)
+        inputs.property("website", project.extra["website"] as String)
+        inputs.property("lowerName", project.extra["lowerName"] as String)
+        inputs.property("colorScheme", project.extra["colorScheme"] as String)
+        inputs.property("finalName", project.extra["finalName"] as String)
+        inputs.property("version", project.version.toString())
+        inputs.property("user", System.getProperty("user.home"))
+
         // Match both .properties and .xml files
         filesMatching(listOf("**/*.properties", "**/*.xml")) {
             val props = arrayOf(
