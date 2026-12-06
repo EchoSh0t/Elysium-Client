@@ -14,6 +14,31 @@ changed rather than the upstream history.
 
 Nothing yet.
 
+## [1.0.1] - 2026-12-06
+
+The game client is branded. Everything a player can see in it now says Elysium
+rather than RuneLite: the window, the macOS menu bar and dock, the splash, the
+names in the dialogs and the settings, and the links it offers.
+
+### Changed
+
+- The client the launcher patches is branded as well as adapted. Its artwork is
+  our artwork, the names a player reads are rewritten, the RuneLite links are
+  taken out of the About panel, the Plugin Hub tab is taken out of the settings,
+  and the account plugin, which signs a player in to RuneLite, is off by
+  default.
+- The Discord is off, and every link the client offers points at a page of
+  [elysiumrs.com](https://elysiumrs.com).
+- The application name is Elysium on macOS, in the menu bar, in the app switcher
+  and on the dock, and the dock carries the Elysium star instead of the Java
+  icon.
+
+### Added
+
+- A test that patches the real client jar, the same one the launcher downloads
+  and with the same checksum, and then checks the artwork, the settings, the
+  names, the two panels and the class files that came out.
+
 ## [1.0.0] - 2026-12-05
 
 The first release of the Elysium launcher. It finds the server, downloads the
@@ -71,5 +96,6 @@ The installers are also on [elysiumrs.com/play](https://elysiumrs.com/play).
 - The release job had no checkout, so tagging a version failed to publish.
 - The crash dialogs named the domain, the file path and the file name.
 
-[unreleased]: https://github.com/EchoSh0t/Elysium-Client/compare/v1.0.0...HEAD
+[unreleased]: https://github.com/EchoSh0t/Elysium-Client/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/EchoSh0t/Elysium-Client/releases/tag/v1.0.1
 [1.0.0]: https://github.com/EchoSh0t/Elysium-Client/releases/tag/v1.0.0
