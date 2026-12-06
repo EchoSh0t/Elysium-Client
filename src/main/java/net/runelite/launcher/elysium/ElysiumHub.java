@@ -116,6 +116,10 @@ public final class ElysiumHub
 
 	public static void main(String[] args)
 	{
+		// The menu bar and the app switcher take the name of the application
+		// from the class the program starts from, which would be ElysiumHub.
+		System.setProperty("apple.awt.application.name", "Elysium");
+
 		Options options = parseArgs(args);
 
 		if (options.help)
