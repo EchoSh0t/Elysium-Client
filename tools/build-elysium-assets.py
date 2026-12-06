@@ -63,6 +63,10 @@ SPLASH_SIZE = (200, 200)
 ICON_SIZE = (128, 128)
 STAR_ICON_HEIGHT = 120
 
+# The in-game client asks for a 16 pixel icon of its own, so that size is
+# written out as a file rather than only living inside the .ico and the .icns.
+SMALL_APP_ICON_SIZE = 16
+
 APP_ICON_SIZES = (16, 32, 48, 64, 128, 256, 512, 1024)
 ICNS_SIZES = (16, 32, 128, 256, 512)
 ICO_SIZES = (16, 32, 48, 64, 128, 256)
@@ -231,6 +235,7 @@ def main():
 
     written = []
     for name, image in (
+        ("elysium_16.png", renders[SMALL_APP_ICON_SIZE]),
         ("elysium_128.png", star_icon(source)),
         ("elysium_logo.png", wordmark(source)),
         ("elysium_splash.png", splash(source)),
@@ -254,6 +259,7 @@ def main():
     renders[ICON_SIZE[0]].save(appimage)
     written.append(appimage)
 
+    check(os.path.join(RESOURCES, "elysium_16.png"), (SMALL_APP_ICON_SIZE, SMALL_APP_ICON_SIZE))
     check(os.path.join(RESOURCES, "elysium_128.png"), ICON_SIZE)
     check(os.path.join(RESOURCES, "elysium_logo.png"), LOGO_SIZE)
     check(os.path.join(RESOURCES, "elysium_splash.png"), SPLASH_SIZE)

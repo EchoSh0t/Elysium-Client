@@ -60,6 +60,14 @@ dependencies {
     compileOnly(libs.org.projectlombok.lombok)
     annotationProcessor(libs.org.projectlombok.lombok)
     testImplementation(libs.junit.junit)
+    // The client jar players actually run, so the branding patch is tested against
+    // the real client and not against a copy of it. Its own dependencies are not
+    // needed to patch a jar and are not fetched.
+    testImplementation("net.runelite:client:1.13.6") {
+        isTransitive = false
+    }
+    testImplementation(libs.ow2.asm.util)
+    testImplementation(libs.ow2.asm.analysis)
 }
 
 tasks.withType<JavaCompile> {

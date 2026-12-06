@@ -43,5 +43,7 @@ net-runelite-archive-patcher-archive-patcher-applier = { module = "net.runelite.
 net-sf-jopt-simple-jopt-simple = { module = "net.sf.jopt-simple:jopt-simple", version.ref = "net-sf-jopt-simple-jopt-simple" }
 ow2-asm = { module = "org.ow2.asm:asm", version.ref = "ow2-asm" }
 ow2-asm-tree = { module = "org.ow2.asm:asm-tree", version.ref = "ow2-asm" }
+ow2-asm-util = { module = "org.ow2.asm:asm-util", version.ref = "ow2-asm" }
+ow2-asm-analysis = { module = "org.ow2.asm:asm-analysis", version.ref = "ow2-asm" }
 org-projectlombok-lombok = { module = "org.projectlombok:lombok", version.ref = "org-projectlombok-lombok" }
 org-slf4j-slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "org-slf4j-slf4j-api" }

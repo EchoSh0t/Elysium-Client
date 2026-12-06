@@ -29,10 +29,12 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import net.runelite.launcher.LauncherProperties;
 
 /**
  * Prepares and starts the game client.
@@ -190,7 +192,8 @@ public final class ElysiumClient
 
 		progress.status(ElysiumMessages.PREPARING);
 		Path patchedClient = patchedDir.resolve(clientJar.getFileName().toString());
-		ClientPatcher.patchRuneLiteClient(clientJar, patchedClient, "Elysium", server.getJavConfigUrl());
+		ClientPatcher.patchRuneLiteClient(clientJar, patchedClient, "Elysium", server.getJavConfigUrl(),
+			siteUrl());
 
 		Path patchedInjected = patchedDir.resolve(injectedJar.getFileName().toString());
 		ClientPatcher.patchInjectedClient(injectedJar, patchedInjected, server.getModulus());
@@ -214,6 +217,14 @@ public final class ElysiumClient
 		{
 			command.add("--add-exports=java.desktop/com.apple.eawt=ALL-UNNAMED");
 			command.add("--add-exports=java.desktop/com.apple.eawt.event=ALL-UNNAMED");
+			// The menu bar and the app switcher would otherwise take the name
+			// from the class the client starts from, which is a RuneLite one.
+			command.add("-Dapple.awt.application.name=Elysium");
+			Path icon = applicationIcon();
+			if (icon != null)
+			{
+				command.add("-Dapple.awt.application.icon=" + icon);
+			}
 		}
 		command.add("-cp");
 		command.add(join(classpath(launch)));
@@ -281,5 +292,50 @@ public final class ElysiumClient
 	static boolean isMac()
 	{
 		return System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("mac");
+	}
+
+	/**
+	 * The address of the Elysium site, with a scheme, for the links the client
+	 * shows a player.
+	 */
+	static String siteUrl()
+	{
+		String website = LauncherProperties.getWebsite();
+		if (website == null || website.trim().isEmpty())
+		{
+			return "";
+		}
+		String site = website.trim();
+		if (!site.startsWith("http://") && !site.startsWith("https://"))
+		{
+			site = "https://" + site;
+		}
+		while (site.endsWith("/"))
+		{
+			site = site.substring(0, site.length() - 1);
+		}
+		return site;
+	}
+
+	/**
+	 * The Elysium icon as a file on disk, for the dock and the app switcher.
+	 *
+	 * <p>Returns null when the icon is not there, which leaves the client with
+	 * the icon the system would use anyway.
+	 */
+	private Path applicationIcon() throws IOException
+	{
+		try (InputStream in = ElysiumClient.class
+			.getResourceAsStream("/net/runelite/launcher/elysium_128.png"))
+		{
+			if (in == null)
+			{
+				return null;
+			}
+			Files.createDirectories(workDir);
+			Path icon = workDir.resolve("elysium_128.png");
+			Files.copy(in, icon, StandardCopyOption.REPLACE_EXISTING);
+			return icon;
+		}
 	}
 }
